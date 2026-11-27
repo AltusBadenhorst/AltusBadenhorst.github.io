@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Altus Badenhorst | Mechanical Engineer</title>
+<meta name="description" content="CV of Altus Badenhorst, mechanical engineer (MEng, University of Pretoria) specialising in thermal-fluid sciences.">
+<style>
+  :root {
+    --ink: #1d2433;
+    --muted: #5b6475;
+    --accent: #1f5f8b;
+    --line: #dfe3ea;
+    --bg: #f5f7fa;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.55;
+  }
+  .page {
+    max-width: 860px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 48px 56px;
+    border-radius: 10px;
+    box-shadow: 0 2px 14px rgba(0,0,0,0.06);
+  }
+  header { border-bottom: 3px solid var(--accent); padding-bottom: 18px; margin-bottom: 8px; }
+  h1 { margin: 0; font-size: 2.2rem; letter-spacing: 0.5px; }
+  .role { margin: 4px 0 10px; font-size: 1.1rem; color: var(--accent); font-weight: 600; }
+  .contact { color: var(--muted); font-size: 0.95rem; }
+  .contact a { color: var(--accent); text-decoration: none; }
+  .btn {
+    display: inline-block; margin-top: 12px; padding: 7px 14px;
+    background: var(--accent); color: #fff; border-radius: 6px;
+    text-decoration: none; font-size: 0.9rem; border: none; cursor: pointer;
+  }
+  h2 {
+    font-size: 1.05rem; text-transform: uppercase; letter-spacing: 1.5px;
+    color: var(--accent); margin: 30px 0 10px; padding-bottom: 4px;
+    border-bottom: 1px solid var(--line);
+  }
+  .item { margin-bottom: 16px; }
+  .item-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; }
+  .item-title { font-weight: 600; }
+  .item-org { color: var(--muted); }
+  .item-date { color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
+  ul { margin: 6px 0 0; padding-left: 20px; }
+  li { margin-bottom: 3px; }
+  .skills { display: grid; grid-template-columns: 190px 1fr; gap: 6px 16px; }
+  .skills dt { font-weight: 600; }
+  .skills dd { margin: 0; color: #333a47; }
+  footer { margin-top: 32px; font-size: 0.8rem; color: var(--muted); text-align: center; }
+
+  @media (max-width: 640px) {
+    .page { margin: 0; padding: 28px 20px; border-radius: 0; }
+    h1 { font-size: 1.8rem; }
+    .skills { grid-template-columns: 1fr; }
+    .skills dd { margin-bottom: 8px; }
+  }
+  @media print {
+    body { background: #fff; }
+    .page { margin: 0; padding: 0; box-shadow: none; max-width: none; }
+    .btn, footer { display: none; }
+    h2 { margin-top: 18px; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header>
+    <h1>Altus Badenhorst</h1>
+    <p class="role">Mechanical Engineer &middot; MEng Mechanical Engineering, University of Pretoria</p>
+    <div class="contact">
+      Pretoria, South Africa &nbsp;|&nbsp;
+      <a href="mailto:ajaltus.badenhorst@gmail.com">ajaltus.badenhorst@gmail.com</a>
+    </div>
+    <button class="btn" onclick="window.print()">Save as PDF / Print</button>
+  </header>
+
+  <section>
+    <h2>Profile</h2>
+    <p>
+      Mechanical engineering postgraduate with a strong foundation in thermal-fluid sciences, including
+      distinctions in Reactor Engineering Science (82%), Air Conditioning and Refrigeration, Advanced
+      Thermodynamics and Fluid Mechanics. My MEng research investigates pool boiling heat transfer on
+      3D-printed copper surfaces, which has involved designing an experimental test rig, solving
+      high-temperature and high-pressure sealing problems, and building automated Python data pipelines.
+      I am particularly interested in roles in energy, nuclear and thermal-fluid engineering.
+    </p>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+
+    <div class="item">
+      <div class="item-head">
+        <span><span class="item-title">Master of Engineering (MEng), Mechanical Engineering</span> &middot; <span class="item-org">University of Pretoria</span></span>
+        <span class="item-date">2026 &ndash; Present</span>
+      </div>
+      <ul><li>Research field: Advanced Thermal-Fluid Sciences and Additive Manufacturing</li></ul>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <span><span class="item-title">Bachelor of Engineering Honours (BEngHons), Mechanical Engineering</span> &middot; <span class="item-org">University of Pretoria</span></span>
+        <span class="item-date">2025</span>
+      </div>
+      <ul>
+        <li>Distinctions: Reactor Engineering Science (82%), Air Conditioning and Refrigeration (77%), Advanced Thermodynamics (75%), Fluid Mechanics (75%)</li>
+        <li>Coursework: Advanced Heat and Mass Transfer, Fluid Mechanics, Aerodynamics, Advanced Thermodynamics</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <span><span class="item-title">Bachelor of Engineering (BEng), Mechanical Engineering</span> &middot; <span class="item-org">University of Pretoria</span></span>
+        <span class="item-date">2021 &ndash; 2024</span>
+      </div>
+      <ul><li>12 distinctions across the degree</li></ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+
+    <div class="item">
+      <div class="item-head">
+        <span class="item-title">MEng Thesis: Pool Boiling on Copper Surfaces Made by Bound Powder Extrusion</span>
+        <span class="item-date">2026 &ndash; Present</span>
+      </div>
+      <ul>
+        <li>Investigating the pool boiling performance and heat transfer coefficient (HTC) of copper surfaces produced by 3D metal printing and sintering.</li>
+        <li>Helped design a physical test rig, sourced components and resolved high-temperature and high-pressure sealing problems.</li>
+        <li>Built automated Python pipelines to process experimental data and extract performance metrics.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <span class="item-title">BEng Final-Year Design: VTOL Drone Using Turbochargers</span>
+        <span class="item-date">2024</span>
+      </div>
+      <ul>
+        <li>Designed a novel VTOL drone concept that uses turbochargers as an alternative to a conventional engine, supported by thermodynamic and fluid-flow simulations.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+
+    <div class="item">
+      <div class="item-head">
+        <span><span class="item-title">Teaching Assistant</span> &middot; <span class="item-org">University of Pretoria</span></span>
+        <span class="item-date">2025 &ndash; Present</span>
+      </div>
+      <ul>
+        <li>Present practical laboratory demonstrations and mark tests and examinations.</li>
+        <li>Modules: Fluid Mechanics (MTV310), Thermodynamics (MTX221, MTX311), Machine Design (MOW312), Advanced Heat Transfer (MHM420, MHM780).</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <span><span class="item-title">Design Engineer Assistant (vacation work)</span> &middot; <span class="item-org">Bronberg Dynamics</span></span>
+        <span class="item-date">Jan &ndash; Feb 2024</span>
+      </div>
+      <ul>
+        <li>Assisted with the design of a propeller blade for a helicopter drone.</li>
+        <li>Constructed and tested a thrust-measuring load cell for small nozzle designs in a wind tunnel.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <span><span class="item-title">Aircraft Maintenance Assistant (vacation work)</span> &middot; <span class="item-org">208 Aviation, Wonderboom</span></span>
+        <span class="item-date">Jul 2023</span>
+      </div>
+      <ul><li>Assisted with maintenance on Air Tractor and Kodiak aircraft.</li></ul>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <span><span class="item-title">HVAC Engineer Assistant (vacation work)</span> &middot; <span class="item-org">Zutari, Lynnwood</span></span>
+        <span class="item-date">Jan &ndash; Feb 2023</span>
+      </div>
+      <ul><li>Assisted with the design and layout of a warehouse ventilation system.</li></ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>Thermal-fluids</dt>
+      <dd>Thermodynamics, heat and mass transfer, fluid mechanics, pool boiling, HVAC and refrigeration, aerodynamics</dd>
+      <dt>Experimental work</dt>
+      <dd>Test rig design, component sourcing, high-temperature and high-pressure sealing, load cell testing, wind tunnel testing</dd>
+      <dt>Software</dt>
+      <dd>Python (data processing and automation), Onshape CAD, 3D CAD modelling, Microsoft Excel and Office</dd>
+      <dt>Professional</dt>
+      <dd>Technical reporting, teaching and presenting, problem solving, project management</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>References</h2>
+    <p>Available on request.</p>
+  </section>
+
+  <footer>Last updated November 2026</footer>
+</main>
+</body>
+</html>
