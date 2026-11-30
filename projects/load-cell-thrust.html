@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Load Cell Thrust Measurement Rig | Altus Badenhorst</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-name" href="../index.html">Altus Badenhorst</a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../projects.html" class="active">Projects</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main class="page">
+  <h1>Load Cell Thrust Measurement Rig</h1>
+  <p class="role">Vacation work at Bronberg Dynamics &middot; Jan &ndash; Feb 2024</p>
+
+  <h2>Overview</h2>
+  <p>
+    Bronberg Dynamics needed to know how much thrust an electric ducted fan (EDF) used on one of
+    their drones could produce, and which inlet and outlet sizes worked best. I designed and built
+    a balance scale that measures thrust inside a wind tunnel, calibrated it, and used it to test
+    different duct designs.
+  </p>
+
+  <h2>What I did</h2>
+  <ul>
+    <li>Designed the balance in CAD: a rectangular plate supported by 4 load cells, built mainly from carbon fibre tubes and 3D-printed parts, including the mount between the EDF and the scale.</li>
+    <li>Calibrated the scale by hanging known masses from it on an adjustable jack at different angles, then solving <em>A&middot;B = F</em> for the calibration factors so that only the force in the thrust direction is measured.</li>
+    <li>Designed and 3D printed inlet and outlet ducts at 100%, 90%, 80% and 50% of the fan swept area.</li>
+    <li>Ran wind tunnel tests at different airflow speeds for each inlet and outlet combination, and processed and plotted the results in Python.</li>
+  </ul>
+
+  <h2>Result</h2>
+  <p>
+    Every inlet and outlet combination was tested. In one example test (80% inlet, 100% outlet)
+    the EDF reached a stable maximum thrust of about 58&nbsp;N.
+  </p>
+
+  <div class="coming-soon">
+    <p>Photos of the rig and test results are coming soon.</p>
+    <a class="btn" href="../projects.html">&larr; Back to Projects</a>
+  </div>
+</main>
+</body>
+</html>
