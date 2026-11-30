@@ -28,26 +28,52 @@
   <h2>Overview</h2>
   <p>
     Bearings that fail without warning cause costly breakdowns, so condition monitoring tries to spot
-    damage early from vibration signals. This project tested whether combining (fusing) the signals from
-    several accelerometers detects outer-race damage in a ball bearing better than a single sensor does.
+    damage early from vibration signals. I tested whether combining (fusing) the signals of several
+    accelerometers finds outer-race damage better than a single sensor.
   </p>
 
-  <h2>What I did</h2>
+  <h2>1. Building a bearing model</h2>
+  <p>
+    I wrote a Python model of a 6008 deep groove ball bearing. Each impact of a ball on the damaged outer
+    race is modelled as the response of a single-degree-of-freedom damped system, with added noise, to
+    simulate healthy and damaged bearings at 500, 750 and 1000&nbsp;RPM.
+  </p>
+  <div class="figure-slot"><strong>Plot B1</strong><br>Simulated vibration signal from the Python model, healthy vs damaged</div>
+
+  <h2>2. Signal processing</h2>
+  <p>
+    Each signal is band-pass filtered, then envelope analysis and the FFT reveal the bearing's fault
+    frequency. Kurtosis is used as a single number for how clearly the damage stands out.
+  </p>
+  <div class="figure-slot"><strong>Plot B2</strong><br>Envelope spectrum showing the outer race fault frequency peak</div>
+
+  <h2>3. Sensor fusion methods</h2>
+  <p>
+    I compared a single-sensor baseline with two ways of combining the three sensors: principal
+    component analysis (PCA), and cross-correlation between the sensor signals.
+  </p>
+
+  <h2>4. Experiments</h2>
   <ul>
-    <li>Built a Python model of a 6008 ball bearing to simulate healthy and damaged vibration signals at 500, 750 and 1000&nbsp;RPM.</li>
-    <li>Applied envelope analysis, the FFT and kurtosis to detect the bearing's fault frequencies.</li>
-    <li>Compared a single-sensor baseline with two fusion methods: PCA and cross-correlation.</li>
-    <li>Tested five outer races, from healthy to extreme damage, on a shaft rig with three accelerometers.</li>
+    <li>Used a motor-driven shaft rig with three accelerometers (X, Y and Z) around the test bearing.</li>
+    <li>Tested five outer races, from healthy to extreme damage, at each of the three shaft speeds.</li>
+    <li>Did a tap test to check the damping and natural frequency assumed in the model.</li>
   </ul>
+  <div class="figure-pair">
+  <div class="figure-slot"><strong>Image B3</strong><br>The test rig with the three accelerometers around the bearing</div>
+  <div class="figure-slot"><strong>Image B4</strong><br>The damaged outer races, from low to extreme damage</div>
+  </div>
 
   <h2>Result</h2>
   <p>
-    All methods detected the outer race fault, and cross-correlation performed best. With the sensors
-    grouped around the bearing, fusion gave only a small gain over a single sensor.
+    All methods detected the outer race fault in both the simulated and the experimental data, and
+    cross-correlation performed best. With the sensors grouped close to the bearing, fusion gave only a
+    small gain over a single sensor, so a single sensor is the better choice where cost and computing
+    power matter.
   </p>
+  <div class="figure-slot"><strong>Plot B5</strong><br>Kurtosis comparison of baseline, PCA and cross-correlation</div>
 
   <div class="coming-soon">
-    <p>Photos of the test rig and result plots are coming soon.</p>
     <a class="btn" href="../projects.html">&larr; Back to Projects</a>
   </div>
 </main>

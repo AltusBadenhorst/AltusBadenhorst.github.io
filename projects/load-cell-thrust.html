@@ -26,26 +26,48 @@
 
   <h2>Overview</h2>
   <p>
-    Bronberg Dynamics needed to know how much thrust the electric ducted fan (EDF) on one of their
-    drones produces, and which inlet and outlet sizes work best.
+    Bronberg Dynamics needed to know how much thrust the electric ducted fan (EDF) on one of their drones
+    produces, and which inlet and outlet sizes work best. I built a rig to measure it in a wind tunnel.
   </p>
 
-  <h2>What I did</h2>
-  <ul>
-    <li>Designed a balance with 4 load cells, built from carbon fibre tubes and 3D-printed parts.</li>
-    <li>Calibrated it with known masses at different angles on a jack, so it measures only the thrust direction.</li>
-    <li>Designed and 3D printed inlet and outlet ducts at 100%, 90%, 80% and 50% of the fan swept area.</li>
-    <li>Tested every duct combination in a wind tunnel at different airflow speeds and plotted the results in Python.</li>
-  </ul>
+  <h2>1. Designing and building the balance</h2>
+  <p>
+    The balance is a rectangular plate supported by 4 load cells, built from carbon fibre tubes and
+    3D-printed parts that I designed, including the mount between the EDF and the scale.
+  </p>
+  <div class="figure-slot"><strong>Image L1</strong><br>CAD model of the balance with the EDF mounted</div>
+
+  <h2>2. Calibration</h2>
+  <p>
+    I hung known masses from the balance while it was fixed to a jack that changes the angle of the load.
+    From these readings I solved <em>A&middot;B = F</em> for the calibration factors, so the balance
+    measures only the force in the thrust direction.
+  </p>
+  <div class="figure-slot"><strong>Image L2</strong><br>Calibration setup on the jack</div>
+
+  <h2>3. Duct design</h2>
+  <p>
+    I designed and 3D printed inlet and outlet ducts at 100%, 90%, 80% and 50% of the fan swept area.
+  </p>
+  <div class="figure-pair">
+  <div class="figure-slot"><strong>Image L3</strong><br>CAD of the inlet and outlet ducts</div>
+  <div class="figure-slot"><strong>Image L4</strong><br>A 3D-printed duct</div>
+  </div>
+
+  <h2>4. Wind tunnel testing</h2>
+  <p>
+    I tested every inlet and outlet combination at different airflow speeds and processed and plotted
+    the results in Python.
+  </p>
+  <div class="figure-slot"><strong>Image L5</strong><br>The rig mounted in the wind tunnel</div>
 
   <h2>Result</h2>
   <p>
-    Every inlet and outlet combination was tested. In one example test (80% inlet, 100% outlet)
-    the EDF reached a stable maximum thrust of about 58&nbsp;N.
+    In one example test (80% inlet, 100% outlet) the EDF reached a stable maximum thrust of about 58&nbsp;N.
   </p>
+  <div class="figure-slot"><strong>Plot L6</strong><br>Thrust against time for one wind tunnel test</div>
 
   <div class="coming-soon">
-    <p>Photos of the rig and test results are coming soon.</p>
     <a class="btn" href="../projects.html">&larr; Back to Projects</a>
   </div>
 </main>
