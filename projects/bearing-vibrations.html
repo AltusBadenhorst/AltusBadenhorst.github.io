@@ -34,23 +34,16 @@
 
   <h2>What I did</h2>
   <ul>
-    <li><strong>Bearing model:</strong> wrote a Python model of a 6008 deep groove ball bearing as a single-degree-of-freedom damped system with added noise, to simulate healthy and damaged bearings at 500, 750 and 1000&nbsp;RPM.</li>
-    <li><strong>Signal processing:</strong> used band-pass filtering, envelope analysis and the FFT to find the bearing's fault frequencies, and kurtosis to measure how clearly the damage showed up.</li>
-    <li><strong>Sensor fusion:</strong> compared a single-sensor baseline with two fusion methods: principal component analysis (PCA) and cross-correlation.</li>
-    <li><strong>Experiments:</strong> ran tests on a motor-driven shaft rig with three accelerometers (X, Y and Z) around the bearing, using five outer races from healthy to extreme damage, plus a tap test to check the model's damping and natural frequency.</li>
+    <li>Built a Python model of a 6008 ball bearing to simulate healthy and damaged vibration signals at 500, 750 and 1000&nbsp;RPM.</li>
+    <li>Applied envelope analysis, the FFT and kurtosis to detect the bearing's fault frequencies.</li>
+    <li>Compared a single-sensor baseline with two fusion methods: PCA and cross-correlation.</li>
+    <li>Tested five outer races, from healthy to extreme damage, on a shaft rig with three accelerometers.</li>
   </ul>
 
-  <h2>Results</h2>
-  <ul>
-    <li>All methods detected the outer race fault, in both the simulated and the experimental data.</li>
-    <li>Cross-correlation performed best, with the highest kurtosis in most of the damaged cases.</li>
-    <li>With the sensors placed close together around the bearing, fusion gave only a small improvement over one sensor. Where cost and computing power matter, a single sensor is the better choice.</li>
-  </ul>
-
-  <h2>What I would do next</h2>
+  <h2>Result</h2>
   <p>
-    Record where the fault sits when the bearing is reassembled, test at higher shaft speeds up to
-    2000&nbsp;RPM, and spread the sensors further apart instead of grouping them near the fault.
+    All methods detected the outer race fault, and cross-correlation performed best. With the sensors
+    grouped around the bearing, fusion gave only a small gain over a single sensor.
   </p>
 
   <div class="coming-soon">

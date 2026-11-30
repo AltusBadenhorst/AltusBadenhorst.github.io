@@ -32,29 +32,19 @@
     engines, running on fuel rather than batteries.
   </p>
 
-  <h2>Design process</h2>
+  <h2>What I did</h2>
   <ul>
-    <li><strong>Requirements and specifications:</strong> set targets from a literature review, including a 50 to 100&nbsp;kg drone, a thrust-to-weight ratio of 1.5 to 2, 15 to 30 minutes of flight time and a 0.5 to 6&nbsp;kg camera payload.</li>
-    <li><strong>Concepts:</strong> compared three airframe layouts and two engine layouts with Pugh matrices. A fixed-wing airframe won on flight time, range and stability for the camera, and three independent turbocharger engines won on fuel efficiency and thrust control, without valves that could fail in flight.</li>
-    <li><strong>CAD:</strong> modelled the full drone, including the camera mount, the air inlet and the internal layout of the three engines.</li>
-    <li><strong>Thermodynamic calculations:</strong> worked through the compressor, combustion chamber, turbine and nozzle, and built an Excel model of the full engine cycle.</li>
-    <li><strong>Turbocharger selection:</strong> used compressor maps and turbine flow charts from the Garrett catalogue to select the GT45-1350 turbocharger.</li>
-    <li><strong>Optimisation:</strong> iterated combustion temperature and fuel mass to meet both the thrust-to-weight and flight-time targets. The best combination was 1100&nbsp;K and 37&nbsp;kg of fuel.</li>
-    <li><strong>Manufacturing and cost:</strong> planned the manufacture of the flame tube and turbine mount (carbon steel, CNC cutting, TIG welding, sand casting) and costed the materials.</li>
+    <li>Set the design targets: a 50 to 100&nbsp;kg drone with a thrust-to-weight ratio of 1.5 to 2 and at least 15 minutes of flight.</li>
+    <li>Compared concepts with Pugh matrices and chose a fixed-wing airframe with three independent turbocharger engines.</li>
+    <li>Modelled the drone in CAD, including the camera mount, air inlet and engine layout.</li>
+    <li>Calculated the compressor, combustion chamber, turbine and nozzle in an Excel cycle model, and selected the Garrett GT45-1350 turbocharger from its compressor and turbine maps.</li>
+    <li>Planned the manufacture and cost of the flame tube and turbine mount.</li>
   </ul>
 
-  <h2>Final design</h2>
-  <ul>
-    <li>Three Garrett GT45-1350 turbochargers, each compressor running at about 100&nbsp;000&nbsp;RPM with a 3.5 pressure ratio and 1.02&nbsp;kg/s airflow.</li>
-    <li>Petrol combustion at a 1100&nbsp;K turbine inlet temperature, using 0.0136&nbsp;kg/s of fuel.</li>
-    <li>Nozzles that each produce about 544&nbsp;N, so 1632&nbsp;N in total.</li>
-    <li>An estimated maximum mass of about 110&nbsp;kg, giving a thrust-to-weight ratio of about 1.5 and a minimum flight time of 15 minutes at full thrust.</li>
-  </ul>
-
-  <h2>What I would do next</h2>
+  <h2>Result</h2>
   <p>
-    Verify the cycle calculations with a Flownex model, compare a wider range of turbochargers, and
-    include pressure losses in the pipes that connect the components.
+    Three engines producing about 544&nbsp;N each (1632&nbsp;N total), giving a thrust-to-weight
+    ratio of about 1.5 and 15 minutes of flight at full thrust with 37&nbsp;kg of fuel.
   </p>
 
   <div class="coming-soon">
