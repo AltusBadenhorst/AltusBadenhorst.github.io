@@ -118,3 +118,14 @@ footer { margin-top: 32px; font-size: 0.8rem; color: var(--muted); text-align: c
   .photo { width: 100px; height: 100px; }
   h2 { margin-top: 18px; }
 }
+
+/* Placeholder for an image or plot Altus will supply */
+.figure-slot {
+  border: 2px dashed var(--line); border-radius: 8px; background: var(--bg);
+  color: var(--muted); font-size: 0.9rem; text-align: center;
+  padding: 28px 16px; margin: 14px 0;
+}
+.figure-slot strong { color: var(--accent); }
+.figure-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 640px) { .figure-pair { grid-template-columns: 1fr; } }
+@media print { .figure-slot { display: none; } }

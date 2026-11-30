@@ -22,8 +22,66 @@
 
 <main class="page">
   <h1>BEng Design: VTOL Drone Using Turbochargers</h1>
+  <p class="role">MOX 410 final-year design project &middot; University of Pretoria &middot; 2024</p>
+
+  <h2>Overview</h2>
+  <p>
+    The brief was a vertical take-off and landing (VTOL) surveillance drone that can quickly map an area
+    during emergencies such as natural disasters. Instead of electric motors, the drone is powered by
+    automotive turbochargers converted into small gas turbine engines that run on fuel.
+  </p>
+  <div class="figure-slot"><strong>Image V1</strong><br>Isometric CAD render of the final drone</div>
+
+  <h2>1. Requirements and specifications</h2>
+  <p>
+    From a literature review I set the targets: a 50 to 100&nbsp;kg drone carrying a 0.5 to 6&nbsp;kg
+    camera, a thrust-to-weight ratio of 1.5 to 2, and 15 to 30 minutes of flight time.
+  </p>
+
+  <h2>2. Concepts and selection</h2>
+  <p>
+    I compared three airframe layouts and two engine layouts with Pugh matrices. A fixed-wing airframe
+    won on flight time, range and a stable platform for the camera. Three independent turbocharger
+    engines won on fuel efficiency and thrust control, with no valves that could fail in flight.
+  </p>
+  <div class="figure-slot"><strong>Image V2</strong><br>Sketches or CAD of the airframe concepts</div>
+
+  <h2>3. Detail design in CAD</h2>
+  <p>
+    I modelled the full drone, including the camera mount underneath, the air inlet on top and the
+    internal layout of the three engines.
+  </p>
+  <div class="figure-slot"><strong>Image V3</strong><br>Section view showing the internal layout of the turbocharger engines</div>
+
+  <h2>4. Thermodynamic calculations and turbocharger selection</h2>
+  <p>
+    I calculated each stage of the engine cycle (compressor, combustion chamber, turbine and nozzle) in an
+    Excel model. Using the compressor maps and turbine flow charts from the Garrett catalogue, I matched
+    the compressor and turbine and selected the GT45-1350 turbocharger.
+  </p>
+  <div class="figure-slot"><strong>Plot V4</strong><br>GT45-1350 compressor map with the operating point marked</div>
+
+  <h2>5. Optimisation</h2>
+  <p>
+    I iterated the combustion temperature and the fuel mass to meet both the thrust-to-weight and the
+    flight-time targets. The best combination was 1100&nbsp;K and 37&nbsp;kg of fuel.
+  </p>
+  <div class="figure-slot"><strong>Plot V5</strong><br>Excel table of flight time and thrust-to-weight against temperature and fuel mass</div>
+
+  <h2>6. Manufacturing and cost</h2>
+  <p>
+    I planned how to make the flame tube and turbine mount from carbon steel (CNC cutting, rolling,
+    TIG welding and sand casting) and costed the materials.
+  </p>
+  <div class="figure-slot"><strong>Image V6</strong><br>Detailed drawings of the flame tube and turbine mount</div>
+
+  <h2>Result</h2>
+  <p>
+    Three engines producing about 544&nbsp;N each (1632&nbsp;N total), giving a thrust-to-weight ratio
+    of about 1.5 and 15 minutes of flight at full thrust.
+  </p>
+
   <div class="coming-soon">
-    <p>The full write-up and photo gallery for this project are coming soon.</p>
     <a class="btn" href="../projects.html">&larr; Back to Projects</a>
   </div>
 </main>
