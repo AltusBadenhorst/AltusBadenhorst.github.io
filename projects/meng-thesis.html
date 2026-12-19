@@ -23,44 +23,67 @@
 <main class="page">
   <h1>MEng Thesis: Pool Boiling on 3D-Printed Copper Surfaces</h1>
   <p class="role">MEng Mechanical Engineering &middot; University of Pretoria &middot; 2026 &ndash; Present</p>
-  <p><em>Can 3D-printed copper surfaces be tuned to make boiling remove heat better?</em></p>
-
-  <h2>Why it matters</h2>
   <p>
-    Boiling is one of the most effective ways to remove heat, and the surface the liquid boils on has a
-    big effect on how well it works. Rougher surfaces have more small cavities where vapour bubbles can
-    form, which usually raises the heat transfer coefficient (HTC). Many studies report roughness as
-    something they measured afterwards, but few set it on purpose.
+    How can the surface of a heat exchanger be designed to make boiling remove more heat? My thesis
+    investigates whether the roughness of 3D-printed copper surfaces can be deliberately controlled
+    through the print settings, and how that controlled roughness affects pool boiling heat transfer.
+  </p>
+
+  <h2>Background and objective</h2>
+  <p>
+    Boiling is one of the most effective ways to remove heat, and it is used in power plants,
+    electronics cooling and refrigeration. The surface that the liquid boils on has a large effect on
+    performance: rougher surfaces offer more small cavities where vapour bubbles can form, which usually
+    raises the heat transfer coefficient (HTC). Most studies, however, report roughness as something
+    measured after the fact, not as a parameter that was set on purpose.
   </p>
   <p>
-    My research uses bound powder extrusion (BPE), a low-cost way to 3D print pure copper, to make
-    surfaces with controlled roughness. By changing the print settings, roughness becomes something I can
-    choose, so I can test how it affects pool boiling while keeping everything else the same.
+    This research uses bound powder extrusion (BPE), a low-cost way to 3D print pure copper, to
+    produce surfaces with a chosen roughness. Because roughness is set through the print settings, its
+    effect on pool boiling can be tested while every other variable is kept the same.
   </p>
   <figure class="figure">
     <img src="../images/meng/m1-test-rig.jpg" alt="Stainless steel pool boiling vessel with flanged sight windows on its aluminium frame" loading="lazy">
-    <figcaption>The pool boiling test vessel on its frame in the lab.</figcaption>
+    <figcaption>The pool boiling test vessel installed on its frame in the laboratory.</figcaption>
   </figure>
 
-  <h2>1. 3D printing the copper surfaces</h2>
+  <h2>My role</h2>
   <p>
-    The samples are printed from copper filament, which is copper powder held in a plastic binder, on an
-    Ender 5 printer with a 0.8&nbsp;mm nozzle. I first calibrated the printer (temperature, retraction and
-    maximum flow rate) and tested print patterns in PLA. I then printed series of copper demo samples,
-    each changing one setting, such as layer height, line width, extrusion multiplier or infill, to see
-    how each one changes the surface roughness.
+    The project combines two areas of work:
+  </p>
+  <ul>
+    <li><strong>Test surfaces:</strong> printing, debinding and sintering the copper samples, and
+      measuring their roughness and wettability.</li>
+    <li><strong>Test rig hardware:</strong> the rig is a custom design that had never been built before,
+      and it has been developed by several students over time. My part was the side flanges, the sight
+      glass windows and the rotatable mounting system, including its design, structural analysis,
+      manufacturing drawings, procurement and assembly. A jack assembly for raising the vessel is also
+      part of my work and will be added here later.</li>
+  </ul>
+
+  <h2>1. Manufacturing the copper test surfaces</h2>
+  <h3>3D printing</h3>
+  <p>
+    The samples are printed from copper filament, which is fine copper powder held in a polymer
+    binder, on an Ender&nbsp;5 printer fitted with a 0.6&nbsp;mm nozzle. I first calibrated the printer for
+    temperature, retraction and maximum flow rate, and developed the print patterns in PLA. I then
+    printed series of copper samples in which one setting at a time was changed, such as layer height,
+    line width, extrusion multiplier or infill, to map how each setting affects the final roughness.
   </p>
   <figure class="figure">
     <img src="../images/meng/ender5-printer.jpg" alt="Ender 5 3D printer seen from above, with its print bed inside an aluminium frame" loading="lazy">
-    <figcaption>The Ender 5 printer used to print the copper filament.</figcaption>
+    <figcaption>The Ender&nbsp;5 printer used for printing the copper filament.</figcaption>
   </figure>
-
-  <h2>2. Debinding and sintering</h2>
+  <h3>Debinding and sintering</h3>
   <p>
-    A printed &ldquo;green&rdquo; part is still mostly binder. It is first debound to burn the binder
-    out, then sintered in a kiln at about 1000&nbsp;&deg;C for 2 hours in nitrogen, so the copper
-    particles fuse into a solid, slightly porous part. The parts sit in crucibles during this process.
-    The part shrinks while sintering, so the final surface can differ from the printed one.
+    After printing, the &ldquo;green&rdquo; part still consists largely of polymer binder, and it is
+    converted into solid copper in two separate kiln processes. In the first, thermal debinding, the
+    part is fully buried in aluminium oxide powder inside a crucible and held at 482&nbsp;&deg;C for 4 hours so that the binder
+    is burnt out, while the powder supports the part and preserves its shape. In the second, thermal
+    sintering, the part is buried in magnesium silicate powder, heated to 1052&nbsp;&deg;C and held for 5 hours, so that the copper
+    particles fuse into a solid, slightly porous part. Both processes take place in a kiln without
+    any nitrogen or other protective gas being supplied. The part shrinks during sintering, so the
+    final surface is measured again afterwards.
   </p>
   <!-- M2 and M3 are placeholder photos until Altus has better ones -->
   <div class="figure-pair">
@@ -70,151 +93,113 @@
   </figure>
   <figure class="figure">
     <img src="../images/meng/m3-sintered-oxidised.jpg" alt="Sintered copper lattice part with blue-green surface oxidation" loading="lazy">
-    <figcaption>A sintered part. The blue-green colour is oxidation on the surface.</figcaption>
+    <figcaption>A sintered part. The blue-green colour is surface oxidation.</figcaption>
   </figure>
   </div>
   <figure class="figure">
     <img src="../images/meng/kiln-crucibles.jpg" alt="Two clay crucibles inside an open electric kiln with heating coils along its walls" loading="lazy">
-    <figcaption>Two of the crucibles used to sinter the copper parts, inside the kiln.</figcaption>
+    <figcaption>Crucibles inside the kiln used for debinding and sintering.</figcaption>
   </figure>
-
-  <h2>3. Measuring the surfaces</h2>
+  <h3>Surface characterisation</h3>
   <p>
-    I measure the roughness of every sample with a profilometer, both along and across the print
-    direction, before and after sintering. Besides the average roughness (Ra), I also look at
-    parameters such as skewness, which shows whether a surface is dominated by peaks or by valleys. I
-    also measure the contact angle of water drops on the surfaces, following ISO 19403-2, to see how
-    well the liquid wets each one.
+    The roughness of every sample is measured with a profilometer, both along and across the print
+    direction, and before and after sintering. Besides the average roughness (Ra), parameters such as
+    skewness are used to show whether a surface is dominated by peaks or by valleys. The wettability of
+    each surface is measured through the contact angle of water droplets, following ISO&nbsp;19403-2.
   </p>
 
-  <h2>4. Designing and building the test rig</h2>
+  <h2>2. The pool boiling test rig</h2>
   <p>
-    The pool boiling rig is a custom design that had never been built before. It was passed down
-    from previous students, and each one added their own part. The sample sits on a brass heater
-    block with cartridge heaters, inside a sealed stainless steel vessel. Thermocouples, a pressure
-    transducer and a data acquisition system record the temperatures and pressure during each test.
-  </p>
-  <p>
-    My part of the rig was the side flanges, the sight glass windows and the mounting, including
-    the system that lets the vessel rotate. This was some of the hardest work on the project.
+    Each sample is mounted on a brass heater block with cartridge heaters, inside a sealed stainless
+    steel vessel. Thermocouples, a pressure transducer and a data acquisition system record the
+    temperatures and pressure throughout each test.
   </p>
   <figure class="figure">
     <img src="../images/meng/m4-rig-cad.png" alt="CAD model of the pool boiling vessel mounted on its aluminium frame, with pressure gauge and sensors" loading="lazy">
-    <figcaption>CAD model of the full rig, with the vessel mounted on its frame.</figcaption>
+    <figcaption>CAD model of the complete rig, with the vessel mounted on its frame.</figcaption>
   </figure>
+  <h3>Rotatable mounting system</h3>
+  <p>
+    A key requirement from my supervisor was that the vessel must be able to rotate, so the same rig
+    can also be used for falling film experiments. The vessel weighs almost 200&nbsp;kg, and no
+    off-the-shelf solution fit the space and loads, so the mounting had to be custom designed. In my
+    design, the vessel's side flanges rest on rollers carried by stainless steel side plates, which are
+    bolted to an aluminium profile frame. Side clamps hold the vessel in position once it has been
+    rotated to the required angle.
+  </p>
   <figure class="figure">
     <img src="../images/meng/drawings/frame-assembly-cad.png" alt="CAD assembly of the full aluminium frame with the roller mounts and the boiling vessel on top" loading="lazy">
-    <figcaption>CAD of the whole frame, with the roller mounts and the vessel in place.</figcaption>
-  </figure>
-  <p>
-    The vessel rests on rollers under its side flanges, so it can be rotated on its frame. This was a
-    supervisor requirement, so the same rig can also be used for falling film tests. A jack fitted under the
-    bottom flange moves it up and down (photos of the jack assembly will be added later).
-  </p>
-  <figure class="figure">
-    <img src="../images/meng/frame-rollers.jpg" alt="Aluminium frame with stainless steel brackets and red rollers, before the vessel was mounted" loading="lazy">
-    <figcaption>The frame and roller mounts in the lab, before the vessel was placed on them.</figcaption>
-  </figure>
-  <figure class="figure">
-    <img src="../images/meng/side-flange-roller.jpg" alt="Side view of a bolted stainless steel flange with a sight glass, resting on a red roller" loading="lazy">
-    <figcaption>A side flange resting on its roller. The sight glass is visible between the flanges.</figcaption>
-  </figure>
-  <p>
-    Inside the vessel, a copper coil acts as a condenser, turning the vapour back into liquid so the
-    pressure stays steady. I designed it in CAD and then bent and made the coil myself from copper tube.
-  </p>
-  <figure class="figure">
-    <img src="../images/meng/drawings/condenser-coil-cad.png" alt="CAD model of the copper condenser coil with its inlet and outlet pipes and fittings" loading="lazy">
-    <figcaption>CAD design of the condenser coil.</figcaption>
+    <figcaption>CAD model of the frame assembly with the roller mounts and vessel.</figcaption>
   </figure>
   <div class="figure-pair">
   <figure class="figure">
-    <img src="../images/meng/condenser-coil-bare.jpg" alt="Hand holding a freshly bent copper tube coil, with the rest of the copper tube roll behind it" loading="lazy">
-    <figcaption>The condenser coil just after I bent it from copper tube.</figcaption>
+    <img src="../images/meng/drawings/side-mount-plates.png" alt="CAD of the laser-cut stainless steel side mounting plates, without rollers" loading="lazy">
+    <figcaption>CAD model of the side mounting plates, shown without the rollers.</figcaption>
   </figure>
   <figure class="figure">
-    <img src="../images/meng/condenser-coil.jpg" alt="Copper coil condenser inside the stainless steel vessel" loading="lazy">
-    <figcaption>The finished coil fitted inside the vessel.</figcaption>
+    <img src="../images/meng/drawings/roller-wheel.png" alt="CAD model of a roller wheel" loading="lazy">
+    <figcaption>CAD model of a roller wheel.</figcaption>
   </figure>
   </div>
-
-  <h2>5. Problems I solved</h2>
-  <p>
-    <strong>Sealing the sight glass, a test to failure.</strong>
-    The windows are borosilicate (Pyrex type) glass clamped between the flanges. They have to seal
-    against pressure and heat, but even this hard glass is brittle, and each window is costly to
-    replace. Because no one had built this window design before, there was no known safe bolt torque.
-    Some analysis was possible, but the only way to get an accurate answer was a physical destructive
-    test: tighten the bolts step by step until the glass fails. Two glasses broke. The first broke at
-    30&nbsp;Nm per bolt, and the cause was the gasket: the original PTFE tape had compressed fully and
-    could not give any more, so the load went straight into the glass. I replaced it with a softer,
-    more compressible rubber gasket that leaves more room before the glass is loaded.
-  </p>
-  <p>
-    <strong>Rotating a 200&nbsp;kg rig.</strong>
-    The vessel weighs almost 200&nbsp;kg, and it had to rotate on a structure that had to be custom
-    made, because nothing off the shelf fit. As a new engineering student this was a demanding design
-    with tight constraints, but my roller and side mount design made it possible.
-  </p>
-  <p>
-    <strong>Sealing porous copper samples.</strong>
-    Printed and sintered copper is porous. That helps boiling, but it also lets liquid leak through
-    the sample itself. I solved this in the sintering step: a thin layer of copper powder is laid on a
-    thin copper plate and sintered onto it, so the porous surface is fused to a solid base.
-  </p>
-  <p>
-    <strong>A 400&nbsp;mV offset in the readings.</strong>
-    The heater cartridges caused a 400&nbsp;mV offset because of improper grounding. Tracking down and
-    fixing an electrical problem was tough as a mechanical engineer, but it had to be done.
-  </p>
-  <p>
-    <strong>Edge boiling.</strong>
-    Bubbles formed at the edge of the sample, which made the surface read hotter than it should. I
-    improved the seal and the thermal paste layer under the sample to reduce it.
-  </p>
-  <p>
-    <strong>Getting parts made.</strong>
-    I took the parts through the whole manufacturing process: getting quotes, working with
-    salespeople, and arranging shipping. The mounting plates were laser cut, and the side brackets
-    were laser cut and then bent, using the bending diagrams I supplied.
-  </p>
   <figure class="figure">
-    <img src="../images/meng/cracked-sight-glass.jpg" alt="Stainless steel flange with a cracked borosilicate sight glass in its centre" loading="lazy">
-    <figcaption>One of the two sight glasses that broke during the destructive torque tests.</figcaption>
+    <img src="../images/meng/drawings/side-clamp.png" alt="CAD model of the bent side clamp bracket" loading="lazy">
+    <figcaption>CAD model of a side clamp.</figcaption>
   </figure>
-
-  <h2>Drawings and CAD</h2>
+  <div class="figure-pair">
+  <figure class="figure">
+    <img src="../images/meng/frame-rollers.jpg" alt="Aluminium frame with stainless steel brackets and red rollers, before the vessel was mounted" loading="lazy">
+    <figcaption>The frame and roller mounts in the laboratory, before the vessel was fitted.</figcaption>
+  </figure>
+  <figure class="figure">
+    <img src="../images/meng/side-flange-roller.jpg" alt="Side view of a bolted stainless steel flange with a sight glass, resting on a red roller" loading="lazy">
+    <figcaption>A side flange resting on its roller, with the sight glass visible between the flanges.</figcaption>
+  </figure>
+  </div>
+  <h3>Sight glass windows</h3>
   <p>
-    A selection of the CAD models and mechanical drawings I made for the rig components.
+    The side flanges carry borosilicate glass windows so that boiling on the sample can be observed.
+    Each window is a stack of a slip-on flange, a gasket, the glass and a sealing gasket, clamped
+    together by the flange bolts. The window must stay sealed under pressure and heat without
+    overloading the glass, which turned out to be one of the most difficult parts of the project
+    (see the section on engineering challenges below).
   </p>
-  <div class="figure-pair" id="drawings">
+  <div class="figure-pair">
   <figure class="figure">
     <img src="../images/meng/drawings/side-flange-window.png" alt="CAD model of a side flange with its sight glass window and gaskets" loading="lazy">
-    <figcaption>Side flange with the sight glass window.</figcaption>
+    <figcaption>CAD model of a side flange with its sight glass window.</figcaption>
   </figure>
   <figure class="figure">
     <img src="../images/meng/drawings/side-flange-window-side.png" alt="Side view CAD of the side flange with its sight glass window" loading="lazy">
     <figcaption>Side view of the same flange and window.</figcaption>
   </figure>
-  <figure class="figure">
-    <img src="../images/meng/drawings/side-mount-plates.png" alt="CAD of the laser-cut stainless steel side mounting plates, without rollers" loading="lazy">
-    <figcaption>Laser-cut stainless steel side mounting plates, shown without the rollers.</figcaption>
-  </figure>
-  <figure class="figure">
-    <img src="../images/meng/drawings/roller-wheel.png" alt="CAD model of a roller wheel" loading="lazy">
-    <figcaption>Roller wheel.</figcaption>
-  </figure>
-  <figure class="figure">
-    <img src="../images/meng/drawings/side-clamp.png" alt="CAD model of the bent side clamp bracket" loading="lazy">
-    <figcaption>Side clamp.</figcaption>
-  </figure>
   </div>
-
+  <h3>Structural verification</h3>
   <p>
-    I also made the manufacturing drawings for the parts, most of them laser-cut 304 stainless
-    steel plate, with bending diagrams for the brackets. Click a drawing to open it full size.
+    Before manufacturing, I checked the stainless steel support plates with a static stress analysis
+    and an eigenvalue buckling analysis in ANSYS. The highest von Mises stress was about 8.5&nbsp;MPa, and
+    the buckling load multiplier was about 285, meaning the plate would only buckle at roughly 285 times
+    the design load. The analysis confirmed that the planned plate thickness was adequate, with a
+    comfortable safety factor.
   </p>
   <div class="figure-pair">
+  <figure class="figure">
+    <img src="../images/meng/drawings/ansys-von-mises.jpg" alt="ANSYS von Mises stress plot of the support plate, maximum about 8.5 MPa" loading="lazy">
+    <figcaption>Von Mises stress in the support plate (maximum about 8.5&nbsp;MPa).</figcaption>
+  </figure>
+  <figure class="figure">
+    <img src="../images/meng/drawings/ansys-buckling.jpg" alt="ANSYS eigenvalue buckling plot of the support plate with a load multiplier of 285" loading="lazy">
+    <figcaption>Buckling analysis of the support plate (load multiplier about 285).</figcaption>
+  </figure>
+  </div>
+  <h3>Manufacturing drawings and procurement</h3>
+  <p>
+    I prepared the manufacturing drawings for the mounting and window components and took the parts
+    through the full manufacturing process: requesting quotes, working with suppliers and sales
+    representatives, and arranging shipping. The support plates are laser-cut 304 stainless steel, and
+    the side brackets are laser cut and then bent according to the bending diagrams I supplied. Click a
+    drawing to open it at full size.
+  </p>
+  <div class="figure-pair" id="drawings">
   <figure class="figure">
     <a href="../images/meng/drawings/window-flange-drawing.png"><img src="../images/meng/drawings/window-flange-drawing.png" alt="Mechanical drawing of the window flange with a section view A-A" loading="lazy"></a>
     <figcaption>Window flange, with section A-A through the sight glass seat.</figcaption>
@@ -248,33 +233,87 @@
     <figcaption>End stop bar.</figcaption>
   </figure>
   </div>
-
+  <h3>Condenser coil</h3>
   <p>
-    To check that the stainless steel support plates were thick enough, I ran a static stress and a
-    buckling analysis in ANSYS. The highest von Mises stress was only about 8.5&nbsp;MPa, and the
-    buckling load multiplier was about 285, meaning the plate would only buckle at roughly 285 times
-    the design load. The analysis confirmed that the planned plate thickness did not need to change,
-    with a comfortable safety factor.
+    Inside the vessel, a copper coil acts as a condenser, turning the vapour back into liquid so that
+    the pressure stays constant during a test. Using the CAD model as a reference, I manufactured the
+    coil by hand-bending it from copper tube and fitted it inside the vessel.
   </p>
+  <figure class="figure">
+    <img src="../images/meng/drawings/condenser-coil-cad.png" alt="CAD model of the copper condenser coil with its inlet and outlet pipes and fittings" loading="lazy">
+    <figcaption>CAD model of the condenser coil.</figcaption>
+  </figure>
   <div class="figure-pair">
   <figure class="figure">
-    <img src="../images/meng/drawings/ansys-von-mises.jpg" alt="ANSYS von Mises stress plot of the support plate, maximum about 8.5 MPa" loading="lazy">
-    <figcaption>Von Mises stress in the support plate (max about 8.5&nbsp;MPa).</figcaption>
+    <img src="../images/meng/condenser-coil-bare.jpg" alt="Hand holding a freshly bent copper tube coil, with the rest of the copper tube roll behind it" loading="lazy">
+    <figcaption>The condenser coil after bending from copper tube.</figcaption>
   </figure>
   <figure class="figure">
-    <img src="../images/meng/drawings/ansys-buckling.jpg" alt="ANSYS eigenvalue buckling plot of the support plate with a load multiplier of 285" loading="lazy">
-    <figcaption>Buckling analysis of the support plate (load multiplier about 285).</figcaption>
+    <img src="../images/meng/condenser-coil.jpg" alt="Copper coil condenser inside the stainless steel vessel" loading="lazy">
+    <figcaption>The finished coil fitted inside the vessel.</figcaption>
   </figure>
   </div>
 
-  <h2>6. Testing and data processing</h2>
+  <h2>3. Engineering challenges and solutions</h2>
+  <h3>Sight glass sealing: a test to failure</h3>
   <p>
-    Each surface is boiled in the rig over a range of heat fluxes. I wrote Python pipelines that turn
-    the raw measurements into heat flux and HTC, with an uncertainty analysis, and compare the results
-    with standard boiling correlations (Rohsenow, Cooper and Gorenflo). Plain copper samples with known
-    roughness are tested first, to check the rig against published data.
+    Borosilicate (Pyrex-type) glass is hard, but it is still brittle, and each window is costly to
+    replace. Because this window design had never been built before, there was no known safe bolt
+    torque. Analysis could give an estimate, but an accurate value required a physical destructive test:
+    the bolts were tightened in steps until the glass failed. Two windows broke during this testing. The
+    first failure occurred at 30&nbsp;Nm per bolt, and the cause was traced to the gasket: the original PTFE
+    tape had compressed fully and could not take up any more movement, so the clamping load went
+    directly into the glass. I replaced it with a softer, more compressible rubber gasket, which gives
+    more margin before the glass is loaded.
   </p>
-  <div class="figure-slot"><strong>Plot M5</strong><br>Boiling curve or HTC plot from the Python pipeline (only if you are happy to share results before publication)</div>
+  <figure class="figure">
+    <img src="../images/meng/cracked-sight-glass.jpg" alt="Stainless steel flange with a cracked borosilicate sight glass in its centre" loading="lazy">
+    <figcaption>One of the two sight glasses that failed during the destructive torque tests.</figcaption>
+  </figure>
+  <h3>Rotating a 200 kg vessel</h3>
+  <p>
+    Designing a custom structure that could safely carry and rotate a vessel of almost 200 kg within
+    the available space was a demanding task early in my engineering career. The roller and
+    side mount design described above meets this requirement.
+  </p>
+  <h3>Sealing porous copper samples</h3>
+  <p>
+    Sintered copper is porous. This benefits boiling, but it also allows liquid to leak through the
+    sample itself. I solved this during sintering: a thin layer of copper powder is laid on a thin solid
+    copper plate and sintered onto it, so the porous surface is fused to a leak-tight base.
+  </p>
+  <h3>Instrumentation offset</h3>
+  <p>
+    The heater cartridges introduced a 400&nbsp;mV offset in the measurements because of improper grounding.
+    As a mechanical engineer, tracing and correcting an electrical fault was outside my usual field, but
+    it was essential for reliable data.
+  </p>
+  <h3>Edge boiling</h3>
+  <p>
+    Bubbles forming at the edge of the sample made the surface read hotter than it should. This was
+    reduced by improving the seal and the thermal paste layer beneath the sample.
+  </p>
+
+  <h2>4. Testing and data processing</h2>
+  <p>
+    Each surface is boiled over a range of heat fluxes. I wrote Python pipelines that convert the raw
+    measurements into heat flux and HTC, including an uncertainty analysis, and compare the results with
+    established boiling correlations (Rohsenow, Cooper and Gorenflo). Plain copper samples of known
+    roughness are tested first to validate the rig against published data.
+  </p>
+  <div class="figure-slot"><strong>Plot M5</strong><br>Boiling curve or HTC plot from the Python pipeline (coming from Altus)</div>
+
+  <h2>Skills developed</h2>
+  <ul>
+    <li>Mechanical design of pressure-retaining and load-bearing components</li>
+    <li>CAD modelling and manufacturing drawings, including bending diagrams</li>
+    <li>Finite element analysis (static stress and buckling) in ANSYS</li>
+    <li>Destructive testing to establish safe operating limits</li>
+    <li>Procurement: quotes, supplier liaison and shipping</li>
+    <li>Additive manufacturing, debinding and sintering of copper</li>
+    <li>Surface characterisation (profilometry and contact angle)</li>
+    <li>Instrumentation troubleshooting and Python data processing</li>
+  </ul>
 
   <p class="item-date">This research is ongoing. Results will be added once they are published.</p>
 
