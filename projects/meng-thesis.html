@@ -58,7 +58,7 @@
   <h2>2. Debinding and sintering</h2>
   <p>
     A printed &ldquo;green&rdquo; part is still mostly binder. It is first debound to burn the binder
-    out, then sintered in a kiln at about 1000&nbsp;&deg;C for 2 hours in nitrogen, so the copper
+    out, then sintered in a kiln, so the copper
     particles fuse into a solid, slightly porous part. The parts sit in crucibles during this process.
     The part shrinks while sintering, so the final surface can differ from the printed one.
   </p>
@@ -89,9 +89,14 @@
 
   <h2>4. Designing and building the test rig</h2>
   <p>
-    I helped design the pool boiling rig and sourced its parts. The sample sits on a brass heater block
-    with cartridge heaters, inside a sealed stainless steel vessel. Thermocouples, a pressure
+    The pool boiling rig is a custom design that had never been built before. It was passed down
+    from previous students, and each one added their own part. The sample sits on a brass heater
+    block with cartridge heaters, inside a sealed stainless steel vessel. Thermocouples, a pressure
     transducer and a data acquisition system record the temperatures and pressure during each test.
+  </p>
+  <p>
+    My part of the rig was the side flanges, the sight glass windows and the mounting, including
+    the system that lets the vessel rotate. This was some of the hardest work on the project.
   </p>
   <figure class="figure">
     <img src="../images/meng/m4-rig-cad.png" alt="CAD model of the pool boiling vessel mounted on its aluminium frame, with pressure gauge and sensors" loading="lazy">
@@ -104,7 +109,7 @@
   <p>
     The vessel rests on rollers under its side flanges, so it can be rotated on its frame. This was a
     supervisor requirement, so the same rig can also be used for falling film tests. A jack fitted under the
-    bottom flange moves it up and down.
+    bottom flange moves it up and down (photos of the jack assembly will be added later).
   </p>
   <figure class="figure">
     <img src="../images/meng/frame-rollers.jpg" alt="Aluminium frame with stainless steel brackets and red rollers, before the vessel was mounted" loading="lazy">
@@ -133,23 +138,19 @@
   </figure>
   </div>
 
-  <h2>5. Problems I solved</h2>
-  <ul>
-    <li><strong>Sight glass sealing:</strong> the borosilicate windows have to seal at high temperature
-      and pressure without cracking. One glass cracked while the flange bolts were torqued, so I ran
-      torque tests on the gasket and glass to find a safe clamping method.</li>
-    <li><strong>Porous samples leaking:</strong> sintered BPE copper is slightly porous, so liquid leaked
-      through the sample itself. Soldering failed and flux oxidised the copper. The fix was to fuse the
-      sample to a 1.5&nbsp;mm copper plate and seal the side walls with silicone.</li>
-    <li><strong>Edge boiling:</strong> bubbles formed at the edge of the sample, which made the surface
-      read hotter than it should. I improved the seal and the thermal paste layer under the sample to
-      reduce it.</li>
-    <li><strong>Instrumentation:</strong> I traced a 400&nbsp;mV offset on the pressure transducer to a
-      ground loop and fixed it, and replaced the heater cartridges after they failed.</li>
-  </ul>
+  <h2>5. Sealing the sight glass: testing to failure</h2>
+  <p>
+    The windows are borosilicate (Pyrex type) glass clamped between the flanges. They have to seal
+    against pressure and heat, but even this hard glass is brittle, and each window is costly to
+    replace. Because no one had built this window design before, there was no known safe bolt torque.
+    Some analysis was possible, but the only way to get an accurate answer was a physical destructive
+    test: tighten the bolts step by step until the glass fails. Two glasses broke during this testing.
+    It was an expensive lesson, but it gave the maximum torque the windows can take, so the rig can
+    now be clamped safely below it.
+  </p>
   <figure class="figure">
     <img src="../images/meng/cracked-sight-glass.jpg" alt="Stainless steel flange with a cracked borosilicate sight glass in its centre" loading="lazy">
-    <figcaption>A borosilicate sight glass that cracked while the flanges were torqued during pressure testing.</figcaption>
+    <figcaption>One of the two sight glasses that broke during the destructive torque tests.</figcaption>
   </figure>
 
   <h2>Drawings and CAD</h2>
