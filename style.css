@@ -248,3 +248,11 @@ footer { margin-top: 32px; font-size: 0.8rem; color: var(--muted); text-align: c
 .feature:hover .feature-btn { background: var(--accent); color: #fff; }
 @media (max-width: 760px) { .featured { padding: 10px 16px; } }
 @media print { .featured { display: none; } }
+
+/* Video overview box (MEng page) */
+.video-box { margin: 18px 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: #f7f9fc; }
+.video-box p { margin: 0 0 10px; }
+.video-embed { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000; }
+.video-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-box .video-link { margin: 8px 0 0; font-size: 0.9rem; }
+@media print { .video-embed { display: none; } }
