@@ -129,3 +129,9 @@ footer { margin-top: 32px; font-size: 0.8rem; color: var(--muted); text-align: c
 .figure-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 @media (max-width: 640px) { .figure-pair { grid-template-columns: 1fr; } }
 @media print { .figure-slot { display: none; } }
+
+/* CAD gallery: one card per model, image on top */
+.cad-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.cad-grid .card { margin: 0; }
+.cad-grid .card img { width: 100%; border-radius: 6px; display: block; margin-bottom: 8px; }
+.cad-grid .figure-slot { margin: 0 0 8px; }
