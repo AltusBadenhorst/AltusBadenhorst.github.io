@@ -23,41 +23,31 @@
 <main class="page">
   <h1>MEng Thesis: Pool Boiling on 3D-Printed Copper Surfaces</h1>
   <p class="role">MEng Mechanical Engineering &middot; University of Pretoria &middot; 2026 &ndash; Present</p>
-  <p><em>Can 3D-printed copper surfaces make boiling remove heat better?</em></p>
+  <p><em>Pool boiling on copper surfaces made by bound powder extrusion.</em></p>
 
-  <h2>Why it matters</h2>
+  <h2>Overview</h2>
   <p>
-    Boiling is one of the most effective ways to remove heat, and the surface the liquid boils on has
-    a big effect on how well it works. 3D metal printing makes it possible to build surface shapes that
-    normal machining cannot. My research tests how printed copper surfaces perform in pool boiling, and
-    how their structure changes the heat transfer.
+    Boiling removes heat very effectively, and the surface the liquid boils on has a big effect on how
+    well it works. My research investigates the pool boiling performance and heat transfer coefficient
+    (HTC) of copper surfaces made by 3D metal printing, to see how printed surfaces compare and how
+    their structure affects boiling.
   </p>
-
-  <h2>The test rig</h2>
-  <p>
-    To test the surfaces, I helped design and build a pool boiling rig and sourced its parts. A big
-    part of the work was solving sealing problems at high temperature and pressure, so the rig could
-    run safely.
-  </p>
-  <figure class="figure">
-    <img src="../images/meng/m4-rig-cad.png" alt="CAD model of the pool boiling vessel mounted on its aluminium frame, with pressure gauge and sensors" loading="lazy">
-    <figcaption>CAD model of the full rig, with the vessel mounted on its frame.</figcaption>
-  </figure>
   <figure class="figure">
     <img src="../images/meng/m1-test-rig.jpg" alt="Stainless steel pool boiling vessel with flanged sight windows on its aluminium frame" loading="lazy">
-    <figcaption>The built test vessel in the lab.</figcaption>
+    <figcaption>The pool boiling test vessel on its frame in the lab.</figcaption>
   </figure>
 
-  <h2>Printing the copper surfaces</h2>
+  <h2>1. 3D printing the copper surfaces</h2>
   <p>
-    The surfaces are printed from copper powder held in a binder. After printing, the binder is
-    removed and the part is sintered at high temperature so the copper fuses into a solid part.
+    The test surfaces are made with bound powder extrusion: copper powder held in a binder is printed
+    layer by layer into the required shape. The printed &ldquo;green&rdquo; part is then debound to
+    remove the binder and sintered at high temperature so the copper particles fuse into a solid part.
   </p>
-  <!-- M2 and M3 are placeholder photos until Altus has better ones -->
   <div class="figure-pair">
+  <!-- M2 and M3 are placeholder photos until Altus has better ones -->
   <figure class="figure">
     <img src="../images/meng/m2-printed-green.jpg" alt="Orange printed copper lattice part before debinding and sintering" loading="lazy">
-    <figcaption>A printed part, before the binder is removed.</figcaption>
+    <figcaption>A printed &ldquo;green&rdquo; part, before debinding and sintering.</figcaption>
   </figure>
   <figure class="figure">
     <img src="../images/meng/m3-sintered-oxidised.jpg" alt="Sintered copper lattice part with blue-green surface oxidation" loading="lazy">
@@ -65,11 +55,22 @@
   </figure>
   </div>
 
-  <h2>Testing</h2>
-  <p>
-    Each printed surface is boiled in the rig, and Python pipelines I built turn the raw measurements
-    into performance numbers such as the heat transfer coefficient, so the surfaces can be compared.
-  </p>
+  <h2>2. Designing and building the test rig</h2>
+  <ul>
+    <li>Helped design the pool boiling test rig and sourced its components.</li>
+    <li>Solved high-temperature and high-pressure sealing problems so the rig could run safely.</li>
+  </ul>
+  <figure class="figure">
+    <img src="../images/meng/m4-rig-cad.png" alt="CAD model of the pool boiling vessel mounted on its aluminium frame, with pressure gauge and sensors" loading="lazy">
+    <figcaption>CAD model of the full rig, with the vessel mounted on its frame.</figcaption>
+  </figure>
+
+  <h2>3. Testing and data processing</h2>
+  <ul>
+    <li>Run boiling tests on each printed surface.</li>
+    <li>Built automated Python pipelines that process the raw measurements and calculate performance metrics such as the heat transfer coefficient.</li>
+  </ul>
+  <div class="figure-slot"><strong>Plot M5</strong><br>Boiling curve or HTC plot from the Python pipeline (only if you are happy to share results before publication)</div>
 
   <p class="item-date">This research is ongoing. More results will be added once they are published.</p>
 
