@@ -145,3 +145,54 @@ footer { margin-top: 32px; font-size: 0.8rem; color: var(--muted); text-align: c
 }
 .figure figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 6px; }
 .cad-note { border-left: 3px solid var(--accent); padding-left: 12px; }
+
+/* ---------- Home page CV layout (matches the PDF CV) ---------- */
+.page.cv { max-width: 1000px; padding: 0; overflow: hidden; --cv-blue: #1767b5; }
+.cv-head { position: relative; display: flex; align-items: center; min-height: 230px; padding: 30px 0 10px 30px; }
+.cv-photo {
+  position: relative; z-index: 2; width: 220px; height: 220px; border-radius: 50%;
+  object-fit: cover; border: 10px solid #fff; flex-shrink: 0;
+}
+.cv-band {
+  position: absolute; left: 190px; right: 0; top: 55px; height: 160px;
+  background: var(--cv-blue); color: #fff; display: flex; flex-direction: column; justify-content: center;
+  padding-left: 90px; border-radius: 80px 0 0 80px;
+}
+.cv-band h1 { color: #fff; text-transform: uppercase; letter-spacing: 3px; font-weight: 500; font-size: 2.5rem; }
+.cv-title { margin: 6px 0 0; font-size: 1.35rem; font-weight: 700; }
+.cv-body { display: grid; grid-template-columns: 300px 1fr; gap: 40px; padding: 10px 48px 30px 20px; }
+.cv-side {
+  background: var(--cv-blue); color: #fff; border-radius: 40px 40px 0 0;
+  padding: 36px 28px 40px; align-self: start; min-height: 100%;
+}
+.cv-side h2 { color: #fff; border-bottom: 1px solid rgba(255,255,255,0.7); margin-top: 30px; }
+.cv-side ul { padding-left: 18px; margin: 10px 0; }
+.cv-side li { margin: 6px 0; font-size: 0.95rem; }
+.cv-side a { color: #fff; }
+.cv-side .cv-plain, .cv-side .cv-contact { list-style: none; padding-left: 0; }
+.cv-contact { font-size: 0.9rem; word-break: break-word; }
+.cv-print { background: #fff; color: var(--cv-blue); margin-top: 26px; }
+.cv-main h2 { color: #4a4f59; text-transform: none; letter-spacing: 0; font-size: 1.4rem; font-weight: 600; border-bottom: 1px solid #555; }
+.cv-entry { margin: 20px 0 26px; }
+.cv-entry h3 { margin: 0; font-size: 1.2rem; font-weight: 700; color: #111; }
+.cv-current { font-weight: 400; }
+.cv-entry p { margin: 2px 0; }
+.cv-sub { font-size: 1.02rem; }
+.cv-org { font-weight: 700; font-size: 0.95rem; }
+.cv-date { color: var(--muted); font-size: 0.95rem; }
+.cv-entry ul { margin: 10px 0 6px; padding-left: 20px; }
+.cv-entry li { margin: 4px 0; }
+.cv-entry .read-more { display: inline-block; margin-top: 2px; }
+.page.cv footer { padding: 0 48px 24px; }
+@media (max-width: 760px) {
+  .cv-head { flex-direction: column; align-items: center; padding: 20px 16px 0; }
+  .cv-photo { width: 160px; height: 160px; }
+  .cv-band { position: static; border-radius: 12px; padding: 20px; height: auto; margin-top: -30px; width: 100%; text-align: center; }
+  .cv-band h1 { font-size: 1.8rem; }
+  .cv-body { grid-template-columns: 1fr; padding: 16px; gap: 20px; }
+  .cv-side { border-radius: 12px; }
+}
+@media print {
+  .page.cv { max-width: none; }
+  .cv-band, .cv-side { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
