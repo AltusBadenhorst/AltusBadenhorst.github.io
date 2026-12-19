@@ -26,14 +26,14 @@
   <p class="role">MRN 422 final-year research project &middot; University of Pretoria &middot; 2024</p>
   <p><em>Detecting bearing damage early, while the machine remains in operation.</em></p>
 
-  <h2>Background and objective</h2>
+  <h2>The problem</h2>
   <p>
-    Unexpected bearing failure stops a machine and leads to costly repairs, while dismantling
-    bearings for inspection causes downtime of its own. The objective of this project was to detect
-    outer race damage from vibration signals while the machine is running, so that damage can be
-    identified early without stopping or dismantling the machine. A secondary objective was to
-    determine whether combining the signals of three sensors detects damage more reliably than a
-    single sensor.
+    When a bearing fails unexpectedly, the machine stops and the repairs are costly. Dismantling
+    bearings for routine inspection is not a good alternative, because it causes downtime of its own.
+    The objective of this project was therefore to detect outer race damage from vibration signals
+    while the machine is running, so that damage can be identified early without stopping or
+    dismantling the machine. A second question was whether combining the signals of three sensors
+    detects damage more reliably than a single sensor.
   </p>
 
   <div class="video-box">
@@ -46,22 +46,35 @@
     <p class="video-link"><a href="https://youtu.be/Eeyo3jHOtAU" target="_blank" rel="noopener">Watch on YouTube</a></p>
   </div>
 
+  <h2>How damage produces vibration</h2>
+  <p>
+    The test bearing is a 6008 deep groove ball bearing with damage on its outer race. Each time a
+    ball rolls over the damaged area, it produces a small impact. These impacts repeat at a rate set
+    by the bearing geometry and the shaft speed, known as the ball pass frequency of the outer race
+    (BPFO). For this bearing, the BPFO is 89.3&nbsp;Hz at 500&nbsp;RPM and 178.7&nbsp;Hz at
+    1000&nbsp;RPM. Finding this frequency in the vibration signal is the key to detecting the damage.
+  </p>
+
   <h2>Numerical model of a damaged bearing</h2>
   <p>
-    I first developed a Python model of a damaged bearing. Each time a rolling element passes over
-    the damage, it produces a small impact, so the model generates a clear, periodic pattern that
-    defines what to look for in the measured data.
+    Before testing real bearings, I developed a numerical model of the damaged bearing in Python. In
+    the model, each impact excites a decaying vibration near the natural frequency of the system,
+    estimated at 2500&nbsp;Hz. Adding noise produces a realistic sensor signal with a clear, periodic
+    pattern, which defines what to look for in the measured data and was used to develop the signal
+    processing before it was applied to the experiments.
   </p>
   <figure class="figure">
     <img src="../images/bearing/b1-simulated-high-damage.jpg" alt="Plot of simulated sensor amplitude over 0.125 seconds, showing regular sharp impact spikes above the noise" loading="lazy">
-    <figcaption>Simulated sensor response for a bearing with very high outer race damage. Each spike corresponds to a rolling element passing over the damage.</figcaption>
+    <figcaption>Simulated sensor response for a bearing with very high outer race damage. Each spike corresponds to a ball passing over the damage.</figcaption>
   </figure>
 
   <h2>Experimental testing</h2>
   <p>
     Vibrations were measured on a motor-driven test rig with three accelerometers positioned around
     the bearing, one for each axis. A healthy bearing and four outer rings with increasing levels of
-    damage were each tested at three shaft speeds.
+    damage (low, medium, high and extreme) were each tested at 500, 750 and 1000&nbsp;RPM. A tap test
+    measured a natural frequency of about 2350&nbsp;Hz, close to the value assumed in the numerical
+    model.
   </p>
   <figure class="figure">
     <img src="../images/bearing/b3-accelerometers.jpg" alt="Bearing housing on the test rig with three accelerometers, labelled X, Y and Z axis" loading="lazy">
@@ -69,10 +82,10 @@
   </figure>
   <figure class="figure">
     <img src="../images/bearing/b4-damaged-races.jpg" alt="Four bearing outer rings on their boxes, labelled low, medium, high and extreme damage" loading="lazy">
-    <figcaption>The damaged outer rings, from low to extreme. The damage is on the inside of each ring, where the rolling elements run.</figcaption>
+    <figcaption>The damaged outer rings, from low to extreme. The damage is on the inside of each ring, where the balls run.</figcaption>
   </figure>
 
-  <h2>Signal processing</h2>
+  <h2>The challenge: damage hidden in the raw signal</h2>
   <p>
     Unlike the simulated response, the measured signals of a healthy bearing and an extremely
     damaged bearing appear almost identical. Machine noise masks the small impacts, so the damage
@@ -86,22 +99,53 @@
     <img src="../images/bearing/b6-real-extreme.jpg" alt="Measured vibration signals on the Y, X and Z axes for an extremely damaged bearing, looking similar to the healthy case" loading="lazy">
     <figcaption>Measured signals from a bearing with extreme outer race damage. They are difficult to distinguish from those of the healthy bearing.</figcaption>
   </figure>
+
+  <h2>Signal processing</h2>
   <p>
-    To reveal the damage, the signal is filtered and converted into a frequency spectrum. Outer race
-    damage repeats at a known rate, the ball pass frequency of the outer race (BPFO). Distinct peaks
-    at the BPFO and its harmonics indicate a damaged bearing.
+    To reveal the damage, the envelope of the signal is first extracted using the Hilbert transform.
+    A Fast Fourier Transform (FFT) then converts the envelope into a frequency spectrum. Distinct
+    peaks at the BPFO and its harmonics indicate outer race damage, while a healthy bearing shows no
+    such peaks.
   </p>
   <figure class="figure">
     <img src="../images/bearing/b2-fft-bpfo.jpg" alt="Frequency spectrum with a tall peak near 100 Hz and smaller peaks at its harmonics, marked with green dashed lines and black search windows" loading="lazy">
     <figcaption>Frequency spectrum of a damaged bearing. Green lines mark BPFO and its multiples, black bars are where peaks are searched for, and red lines mark the shaft speed.</figcaption>
   </figure>
 
-  <h2>Outcome</h2>
+  <h2>One sensor or three?</h2>
   <p>
-    Damage was successfully detected in both the simulated and the measured data. Combining the
-    three sensors performed slightly better than a single sensor, but with the sensors close to the
-    bearing the improvement was small. Where cost and computing resources are constrained, a single,
-    well-placed sensor is therefore the recommended approach.
+    Three methods were compared: a single sensor as the baseline, and two ways of fusing the signals
+    of all three sensors.
+  </p>
+  <ul>
+    <li><strong>Principal component analysis (PCA)</strong> combines the patterns that are common to
+      all three signals.</li>
+    <li><strong>Cross-correlation</strong> weights each sensor by how similar its signal is to those
+      of the other sensors.</li>
+  </ul>
+  <p>
+    Each resulting spectrum was scored by its kurtosis around the BPFO and its harmonics. A higher
+    kurtosis means sharper peaks, and therefore a clearer indication of damage.
+  </p>
+
+  <h2>Results</h2>
+  <ul>
+    <li>All methods correctly identified the healthy bearing as undamaged.</li>
+    <li>Low damage was detected only at 1000&nbsp;RPM. Higher damage levels were detected in almost
+      every case.</li>
+    <li>At medium damage and 1000&nbsp;RPM, cross-correlation scored highest, ahead of PCA and the
+      single-sensor baseline.</li>
+    <li>Across the damaged cases, cross-correlation most often gave the highest kurtosis.</li>
+  </ul>
+
+  <h2>Conclusion and recommendation</h2>
+  <p>
+    Damage was successfully detected in both the simulated and the measured data. Fusing the three
+    sensors performed slightly better than a single sensor, but with all sensors close to the
+    bearing the improvement was small. Where cost and computing resources are limited, a single,
+    well-placed sensor is therefore the recommended approach. Recommended future work is to record
+    the exact location of the fault, to test at speeds of up to 2000&nbsp;RPM, and to evaluate other
+    sensor positions.
   </p>
 
   <div class="coming-soon">
