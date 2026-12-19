@@ -58,7 +58,7 @@
   <h2>2. Debinding and sintering</h2>
   <p>
     A printed &ldquo;green&rdquo; part is still mostly binder. It is first debound to burn the binder
-    out, then sintered in a kiln, so the copper
+    out, then sintered in a kiln at about 1000&nbsp;&deg;C for 2 hours in nitrogen, so the copper
     particles fuse into a solid, slightly porous part. The parts sit in crucibles during this process.
     The part shrinks while sintering, so the final surface can differ from the printed one.
   </p>
@@ -138,8 +138,9 @@
   </figure>
   </div>
 
-  <h2>5. Sealing the sight glass: testing to failure</h2>
+  <h2>5. Problems I solved</h2>
   <p>
+    <strong>Sealing the sight glass, a test to failure.</strong>
     The windows are borosilicate (Pyrex type) glass clamped between the flanges. They have to seal
     against pressure and heat, but even this hard glass is brittle, and each window is costly to
     replace. Because no one had built this window design before, there was no known safe bolt torque.
@@ -148,6 +149,17 @@
     It was an expensive lesson, but it gave the maximum torque the windows can take, so the rig can
     now be clamped safely below it.
   </p>
+  <p>Other problems I worked through on the rig:</p>
+  <ul>
+    <li><strong>Porous samples leaking:</strong> sintered BPE copper is slightly porous, so liquid leaked
+      through the sample itself. Soldering failed and flux oxidised the copper. The fix was to fuse the
+      sample to a 1.5&nbsp;mm copper plate and seal the side walls with silicone.</li>
+    <li><strong>Edge boiling:</strong> bubbles formed at the edge of the sample, which made the surface
+      read hotter than it should. I improved the seal and the thermal paste layer under the sample to
+      reduce it.</li>
+    <li><strong>Instrumentation:</strong> I traced a 400&nbsp;mV offset on the pressure transducer to a
+      ground loop and fixed it, and replaced the heater cartridges after they failed.</li>
+  </ul>
   <figure class="figure">
     <img src="../images/meng/cracked-sight-glass.jpg" alt="Stainless steel flange with a cracked borosilicate sight glass in its centre" loading="lazy">
     <figcaption>One of the two sight glasses that broke during the destructive torque tests.</figcaption>
