@@ -24,55 +24,72 @@
 <main class="page">
   <h1>BEng Research: Bearing Vibration Analysis</h1>
   <p class="role">MRN 422 final-year research project &middot; University of Pretoria &middot; 2024</p>
-  <p><em>Comparing the effectiveness of multi-sensor fusion methods for early bearing damage detection.</em></p>
+  <p><em>Finding bearing damage early, while the machine keeps running.</em></p>
 
-  <h2>Overview</h2>
+  <h2>Why it matters</h2>
   <p>
-    Bearings that fail without warning cause costly breakdowns, so condition monitoring tries to spot
-    damage early from vibration signals. I tested whether combining (fusing) the signals of several
-    accelerometers finds outer-race damage better than a single sensor.
+    When a bearing fails without warning, the machine stops and repairs are costly. Taking bearings
+    apart to check them also means downtime. The goal of this project was to detect outer race damage
+    from vibration signals while the machine is still running, so damage is found early without
+    stopping or opening anything. I also tested whether combining the signals of three sensors finds
+    the damage better than using only one.
   </p>
 
-  <h2>1. Building a bearing model</h2>
+  <h2>Simulating a damaged bearing</h2>
   <p>
-    I wrote a Python model of a 6008 deep groove ball bearing. Each impact of a ball on the damaged outer
-    race is modelled as the response of a single-degree-of-freedom damped system, with added noise, to
-    simulate healthy and damaged bearings at 500, 750 and 1000&nbsp;RPM.
+    I first built a Python model of a damaged bearing. Every time a ball rolls over the damage it
+    causes a small impact, so the model gives a clear, repeating pattern that shows what to look for
+    in real measurements.
   </p>
-  <div class="figure-slot"><strong>Plot B1</strong><br>Simulated vibration signal from the Python model, healthy vs damaged</div>
+  <figure class="figure">
+    <img src="../images/bearing/b1-simulated-high-damage.jpg" alt="Plot of simulated sensor amplitude over 0.125 seconds, showing regular sharp impact spikes above the noise" loading="lazy">
+    <figcaption>Simulated sensor response for a bearing with very high outer race damage. Each spike is a ball hitting the damage.</figcaption>
+  </figure>
 
-  <h2>2. Signal processing</h2>
+  <h2>Testing real bearings</h2>
   <p>
-    Each signal is band-pass filtered, then envelope analysis and the FFT reveal the bearing's fault
-    frequency. Kurtosis is used as a single number for how clearly the damage stands out.
+    On a motor-driven test rig, I measured vibrations with three accelerometers placed around the
+    bearing, one for each axis. I tested a healthy bearing and four outer rings with increasing
+    damage, each at three shaft speeds.
   </p>
-  <div class="figure-slot"><strong>Plot B2</strong><br>Envelope spectrum showing the outer race fault frequency peak</div>
+  <figure class="figure">
+    <img src="../images/bearing/b3-accelerometers.jpg" alt="Bearing housing on the test rig with three accelerometers, labelled X, Y and Z axis" loading="lazy">
+    <figcaption>The three accelerometers around the test bearing, one for each axis.</figcaption>
+  </figure>
+  <figure class="figure">
+    <img src="../images/bearing/b4-damaged-races.jpg" alt="Four bearing outer rings on their boxes, labelled low, medium, high and extreme damage" loading="lazy">
+    <figcaption>The damaged outer rings, from low to extreme. The damage is on the inside of each ring, where the rolling elements run.</figcaption>
+  </figure>
 
-  <h2>3. Sensor fusion methods</h2>
+  <h2>Why the analysis is needed</h2>
   <p>
-    I compared a single-sensor baseline with two ways of combining the three sensors: principal
-    component analysis (PCA), and cross-correlation between the sensor signals.
+    Unlike the simulation, the measured signals of a healthy and an extremely damaged bearing look
+    almost the same. Machine noise hides the small impacts, so you cannot see the damage by eye.
   </p>
-
-  <h2>4. Experiments</h2>
-  <ul>
-    <li>Used a motor-driven shaft rig with three accelerometers (X, Y and Z) around the test bearing.</li>
-    <li>Tested five outer races, from healthy to extreme damage, at each of the three shaft speeds.</li>
-    <li>Did a tap test to check the damping and natural frequency assumed in the model.</li>
-  </ul>
-  <div class="figure-pair">
-  <div class="figure-slot"><strong>Image B3</strong><br>The test rig with the three accelerometers around the bearing</div>
-  <div class="figure-slot"><strong>Image B4</strong><br>The damaged outer races, from low to extreme damage</div>
-  </div>
+  <figure class="figure">
+    <img src="../images/bearing/b5-real-healthy.jpg" alt="Measured vibration signals on the Y, X and Z axes for a healthy bearing" loading="lazy">
+    <figcaption>Measured signals from a healthy bearing.</figcaption>
+  </figure>
+  <figure class="figure">
+    <img src="../images/bearing/b6-real-extreme.jpg" alt="Measured vibration signals on the Y, X and Z axes for an extremely damaged bearing, looking similar to the healthy case" loading="lazy">
+    <figcaption>Measured signals from a bearing with extreme outer race damage. They are hard to tell apart from the healthy ones.</figcaption>
+  </figure>
+  <p>
+    To find it, the signal is filtered and turned into a frequency spectrum. Damage on the outer ring
+    repeats at a known rate, the ball pass frequency of the outer race (BPFO). If there are clear peaks
+    at BPFO and its multiples, the bearing is damaged.
+  </p>
+  <figure class="figure">
+    <img src="../images/bearing/b2-fft-bpfo.jpg" alt="Frequency spectrum with a tall peak near 100 Hz and smaller peaks at its harmonics, marked with green dashed lines and black search windows" loading="lazy">
+    <figcaption>Frequency spectrum of a damaged bearing. Green lines mark BPFO and its multiples, black bars are where peaks are searched for, and red lines mark the shaft speed.</figcaption>
+  </figure>
 
   <h2>Result</h2>
   <p>
-    All methods detected the outer race fault in both the simulated and the experimental data, and
-    cross-correlation performed best. With the sensors grouped close to the bearing, fusion gave only a
-    small gain over a single sensor, so a single sensor is the better choice where cost and computing
-    power matter.
+    The damage was detected in both the simulated and the measured data. Combining the three sensors
+    worked slightly better than one sensor, but with the sensors close to the bearing the gain was
+    small. Where cost and computing power matter, a single well-placed sensor is the better choice.
   </p>
-  <div class="figure-slot"><strong>Plot B5</strong><br>Kurtosis comparison of baseline, PCA and cross-correlation</div>
 
   <div class="coming-soon">
     <a class="btn" href="../projects.html">&larr; Back to Projects</a>

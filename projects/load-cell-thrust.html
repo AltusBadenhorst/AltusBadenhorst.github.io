@@ -24,49 +24,84 @@
 <main class="page">
   <h1>Load Cell Thrust Measurement Rig</h1>
   <p class="role">Vacation work at Bronberg Dynamics &middot; Jan &ndash; Feb 2024</p>
+  <p><em>Measuring how much thrust a drone's ducted fan makes, and which duct sizes work best.</em></p>
 
-  <h2>Overview</h2>
+  <h2>Why it mattered</h2>
   <p>
-    Bronberg Dynamics needed to know how much thrust the electric ducted fan (EDF) on one of their drones
-    produces, and which inlet and outlet sizes work best. I built a rig to measure it in a wind tunnel.
+    Bronberg Dynamics uses an electric ducted fan (EDF) to drive one of its drones. They wanted to know
+    how much thrust it really produces and which inlet and outlet duct sizes give the best result. To
+    find out, I designed, built and calibrated a thrust balance that could be mounted inside their wind
+    tunnel.
   </p>
 
-  <h2>1. Designing and building the balance</h2>
+  <h2>Designing and building the balance</h2>
   <p>
-    The balance is a rectangular plate supported by 4 load cells, built from carbon fibre tubes and
-    3D-printed parts that I designed, including the mount between the EDF and the scale.
+    The balance is a rectangular plate with a load cell at each of its four ends. The EDF hangs below it
+    on carbon fibre tubes, held by a 3D-printed mount that I designed. Each load cell is wired to an
+    amplifier board so its signal can be read and logged.
   </p>
-  <div class="figure-slot"><strong>Image L1</strong><br>CAD model of the balance with the EDF mounted</div>
-
-  <h2>2. Calibration</h2>
-  <p>
-    I hung known masses from the balance while it was fixed to a jack that changes the angle of the load.
-    From these readings I solved <em>A&middot;B = F</em> for the calibration factors, so the balance
-    measures only the force in the thrust direction.
-  </p>
-  <div class="figure-slot"><strong>Image L2</strong><br>Calibration setup on the jack</div>
-
-  <h2>3. Duct design</h2>
-  <p>
-    I designed and 3D printed inlet and outlet ducts at 100%, 90%, 80% and 50% of the fan swept area.
-  </p>
+  <figure class="figure">
+    <img src="../images/loadcell/l1-balance-cad.jpg" alt="CAD model of the load cell balance: a plate with load cells at its corners, with two carbon fibre tubes holding the EDF below" loading="lazy">
+    <figcaption>CAD model of the balance, with the EDF hanging below the load cell plate on two carbon fibre tubes.</figcaption>
+  </figure>
   <div class="figure-pair">
-  <div class="figure-slot"><strong>Image L3</strong><br>CAD of the inlet and outlet ducts</div>
-  <div class="figure-slot"><strong>Image L4</strong><br>A 3D-printed duct</div>
+  <figure class="figure">
+    <img src="../images/loadcell/edf-on-mount.jpg" alt="Electric ducted fan cable-tied to a red 3D-printed mount" loading="lazy">
+    <figcaption>The EDF cable-tied to its 3D-printed mount.</figcaption>
+  </figure>
+  <figure class="figure">
+    <img src="../images/loadcell/board-load-cell-amp.jpg" alt="Purple load cell amplifier board with load cell wires soldered to it" loading="lazy">
+    <figcaption>A load cell amplifier board that reads the load cell signals.</figcaption>
+  </figure>
   </div>
 
-  <h2>4. Wind tunnel testing</h2>
+  <h2>Calibrating it</h2>
   <p>
-    I tested every inlet and outlet combination at different airflow speeds and processed and plotted
-    the results in Python.
+    The four load cells feel the load in different ways, so the balance had to be calibrated to measure
+    only the force in the thrust direction. I fixed it to a large jack that can tilt, hung a known mass
+    from the EDF mount and took readings at different angles. From these I worked out one calibration
+    factor per load cell, so the four signals add up to the true thrust.
   </p>
-  <div class="figure-slot"><strong>Image L5</strong><br>The rig mounted in the wind tunnel</div>
+  <figure class="figure">
+    <img src="../images/loadcell/l2-jack-calibration.jpg" alt="The load cell balance strapped to the boom of a blue hydraulic jack, with carbon fibre tubes running down to a red 3D-printed mount" loading="lazy">
+    <figcaption>Calibration setup: the balance strapped to the jack, which tilts to change the angle of the load.</figcaption>
+  </figure>
+
+  <h2>Printing the ducts</h2>
+  <p>
+    To test different inlet and outlet sizes, I designed and 3D printed ducts sized as a percentage of
+    the fan swept area (FSA), the area the fan blades sweep. A 100% duct matches the fan, and smaller
+    percentages narrow the airflow. Ducts were printed at 100%, 90%, 80%, 75% and 50% FSA.
+  </p>
+  <div class="figure-pair">
+  <figure class="figure">
+    <img src="../images/loadcell/duct-100-inlet.jpg" alt="White 3D-printed inlet duct labelled IN 100% FSA" loading="lazy">
+    <figcaption>Printed inlet duct at 100% of the fan swept area (FSA).</figcaption>
+  </figure>
+  <figure class="figure">
+    <img src="../images/loadcell/duct-75-inlet.jpg" alt="White 3D-printed inlet duct labelled 75% IN, narrower at the top" loading="lazy">
+    <figcaption>Printed inlet duct at 75% FSA.</figcaption>
+  </figure>
+  </div>
+
+  <h2>Testing in the wind tunnel</h2>
+  <p>
+    With the balance mounted in the wind tunnel, I tested every inlet and outlet combination at
+    different airflow speeds and processed and plotted the results in Python. The tunnel's open fan
+    blades are dangerous, so nobody was allowed inside or near it while it ran, and loose objects had
+    to be cleared first.
+  </p>
+  <figure class="figure">
+    <img src="../images/loadcell/l5-wind-tunnel.jpg" alt="The balance mounted to the roof of the wind tunnel, with the EDF and a white outlet duct hanging below on carbon fibre tubes" loading="lazy">
+    <figcaption>The rig in the wind tunnel, with a printed duct fitted to the EDF.</figcaption>
+  </figure>
 
   <h2>Result</h2>
   <p>
-    In one example test (80% inlet, 100% outlet) the EDF reached a stable maximum thrust of about 58&nbsp;N.
+    The balance gave Bronberg Dynamics a way to compare duct sizes using measured thrust. In one example
+    test, with an 80% inlet and a 100% outlet, the EDF powered up to a steady maximum thrust of about
+    58&nbsp;N.
   </p>
-  <div class="figure-slot"><strong>Plot L6</strong><br>Thrust against time for one wind tunnel test</div>
 
   <div class="coming-soon">
     <a class="btn" href="../projects.html">&larr; Back to Projects</a>
