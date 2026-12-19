@@ -45,10 +45,15 @@
 
   <h2>2. Signal processing</h2>
   <p>
-    Each signal is band-pass filtered, then envelope analysis and the FFT reveal the bearing's fault
-    frequency. Kurtosis is used as a single number for how clearly the damage stands out.
+    Each signal is band-pass filtered and its envelope is taken. An FFT of the envelope then shows
+    which frequencies repeat in the signal. Outer race damage gives peaks at the ball pass frequency of
+    the outer race (BPFO) and its harmonics, so I search a small window around each of these frequencies
+    for a peak. Kurtosis is used as a single number for how clearly the damage stands out.
   </p>
-  <div class="figure-slot"><strong>Plot B2</strong><br>Envelope spectrum showing the outer race fault frequency peak</div>
+  <figure class="figure">
+    <img src="../images/bearing/b2-fft-bpfo.jpg" alt="Frequency spectrum with a tall peak near 100 Hz and smaller peaks at its harmonics, marked with green dashed lines and black search windows" loading="lazy">
+    <figcaption>FFT of a damaged bearing signal. Green lines mark BPFO and its harmonics, black bars are the search windows, and red lines mark the shaft rotation frequency.</figcaption>
+  </figure>
 
   <h2>3. Sensor fusion methods</h2>
   <p>
