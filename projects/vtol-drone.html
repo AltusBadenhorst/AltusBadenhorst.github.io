@@ -23,32 +23,34 @@
 <main class="page">
   <h1>BEng Design: VTOL Drone Using Turbochargers</h1>
   <p class="role">MOX 410 final-year design project &middot; University of Pretoria &middot; 2024</p>
-  <p><em>A conceptual design, worked out with calculations and concept CAD. Nothing was built or tested.</em></p>
+  <p><em>A conceptual design developed through engineering calculations and concept-level CAD. No prototype was built or tested.</em></p>
 
-  <h2>The idea</h2>
+  <h2>Design brief and concept</h2>
   <p>
-    The brief was a vertical take-off and landing (VTOL) surveillance drone that can quickly map an
-    area during emergencies such as natural disasters. Instead of electric motors, my concept powers
-    the drone with automotive turbochargers converted into small gas turbine engines that run on fuel.
-    The goal was to show, on paper, whether such a drone could lift itself and fly long enough to be
-    useful.
+    The brief called for a vertical take-off and landing (VTOL) surveillance drone capable of
+    rapidly mapping an area during emergencies such as natural disasters. In place of electric
+    motors, my concept powers the drone with automotive turbochargers converted into small, fuel-
+    burning gas turbine engines. The aim was to establish, through analysis, whether such a drone
+    could achieve the required lift and a useful flight time.
   </p>
   <p>
-    The project ran for only a few months, so the CAD is concept-level. It shows the layout, not a
-    finished design. All performance figures on this page are estimates from my calculations.
+    The project was completed over a period of a few months, so the CAD is at concept level: it
+    defines the layout rather than a detailed design. All performance figures on this page are
+    calculated estimates.
   </p>
   <figure class="figure">
     <img src="../images/vtol/v1-cad-concept.jpg" alt="Labelled CAD model of the drone showing the airflow inlets, fixed wings, tail, landing gear, and wing and tail nozzles" loading="lazy">
     <figcaption>Concept CAD of the drone. Air enters through the inlets, and the turbine thrust leaves through the wing and tail nozzles.</figcaption>
   </figure>
 
-  <h2>Targets and concept choice</h2>
+  <h2>Requirements and concept selection</h2>
   <p>
-    From a literature review I set the targets: a 50 to 100&nbsp;kg drone carrying a 0.5 to 6&nbsp;kg
-    camera, a thrust-to-weight ratio of 1.5 to 2, and 15 to 30 minutes of flight time. I compared
-    airframe and engine layouts with Pugh matrices. A fixed-wing airframe won on flight time, range and
-    a stable platform for the camera. Three separate turbocharger engines, with nozzles in each wing tip
-    and the tail, won on fuel efficiency and thrust control.
+    Based on a literature review, I defined the requirements: a 50 to 100&nbsp;kg drone carrying a
+    0.5 to 6&nbsp;kg camera, a thrust-to-weight ratio of 1.5 to 2, and a flight time of 15 to 30
+    minutes. Airframe and engine layouts were compared using Pugh matrices. A fixed-wing airframe
+    was selected for its flight time, range and stable camera platform. Three separate turbocharger
+    engines, with nozzles at each wing tip and the tail, were selected for their fuel efficiency and
+    thrust control.
   </p>
   <div class="figure-pair">
   <figure class="figure">
@@ -61,23 +63,24 @@
   </figure>
   </div>
 
-  <h2>Choosing the turbocharger</h2>
+  <h2>Turbocharger selection</h2>
   <p>
-    I calculated each stage of the engine cycle (compressor, combustion chamber, turbine and nozzle) in
-    Excel. Using compressor maps from the Garrett catalogue, I matched the compressor and turbine and
-    selected the GT45-1350 turbocharger.
+    I modelled each stage of the engine cycle (compressor, combustion chamber, turbine and nozzle)
+    in Excel. Using compressor maps from the Garrett catalogue, I matched the compressor and turbine
+    and selected the GT45-1350 turbocharger.
   </p>
   <figure class="figure">
     <img src="../images/vtol/v4-compressor-map.jpg" alt="Garrett GT45-1350 compressor map with the turbine operating line in blue, the selected mass flow in orange and the selected pressure ratio in grey" loading="lazy">
     <figcaption>GT45-1350 compressor map (from the Garrett catalogue). The blue line is the turbine operating line, and the grey and orange lines mark the selected pressure ratio and mass flow.</figcaption>
   </figure>
 
-  <h2>Meeting both targets</h2>
+  <h2>Balancing flight time and thrust-to-weight ratio</h2>
   <p>
-    More fuel gives a longer flight but makes the drone heavier, so flight time and thrust-to-weight
-    pull against each other. I calculated both for a range of fuel masses and combustion temperatures
-    to find a combination that meets both targets. The best estimate was about 1100&nbsp;K and
-    37&nbsp;kg of fuel, between the two outlined cells in the tables.
+    Additional fuel extends the flight time but increases the drone's weight, so flight time and
+    thrust-to-weight ratio are competing requirements. I calculated both over a range of fuel masses
+    and combustion temperatures to identify a combination that satisfies both. The best estimate was
+    a combustion temperature of about 1100&nbsp;K with 37&nbsp;kg of fuel, between the two outlined
+    cells in the tables.
   </p>
   <figure class="figure">
     <img src="../images/vtol/v5-flight-time.jpg" alt="Table of estimated flight time in minutes for fuel masses of 10 to 48 kg and combustion temperatures of 901 to 1323 K, with cells meeting the target in green" loading="lazy">
@@ -88,13 +91,13 @@
     <figcaption>Estimated thrust-to-weight ratio for the same cases. Green cells meet the thrust-to-weight target.</figcaption>
   </figure>
 
-  <h2>Result</h2>
+  <h2>Outcome</h2>
   <p>
-    On paper, the concept meets the targets: three engines producing an estimated 544&nbsp;N each
-    (1632&nbsp;N total), a thrust-to-weight ratio of about 1.5 and about 15 minutes of flight at full
-    thrust. I also planned how the flame tube and turbine mount could be made from carbon steel and
-    estimated the material cost. These are calculated estimates, because the drone was never built or
-    tested.
+    The analysis indicates that the concept meets its requirements: three engines producing an
+    estimated 544&nbsp;N each (1632&nbsp;N in total), a thrust-to-weight ratio of about 1.5 and
+    about 15 minutes of flight at full thrust. I also outlined how the flame tube and turbine mount
+    could be manufactured from carbon steel and estimated the material cost. As the drone was not
+    built or tested, these figures remain calculated estimates.
   </p>
 
   <div class="coming-soon">
