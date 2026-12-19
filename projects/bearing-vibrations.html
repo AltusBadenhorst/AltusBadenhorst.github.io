@@ -24,33 +24,34 @@
 <main class="page">
   <h1>BEng Research: Bearing Vibration Analysis</h1>
   <p class="role">MRN 422 final-year research project &middot; University of Pretoria &middot; 2024</p>
-  <p><em>Finding bearing damage early, while the machine keeps running.</em></p>
+  <p><em>Detecting bearing damage early, while the machine remains in operation.</em></p>
 
-  <h2>Why it matters</h2>
+  <h2>Background and objective</h2>
   <p>
-    When a bearing fails without warning, the machine stops and repairs are costly. Taking bearings
-    apart to check them also means downtime. The goal of this project was to detect outer race damage
-    from vibration signals while the machine is still running, so damage is found early without
-    stopping or opening anything. I also tested whether combining the signals of three sensors finds
-    the damage better than using only one.
+    Unexpected bearing failure stops a machine and leads to costly repairs, while dismantling
+    bearings for inspection causes downtime of its own. The objective of this project was to detect
+    outer race damage from vibration signals while the machine is running, so that damage can be
+    identified early without stopping or dismantling the machine. A secondary objective was to
+    determine whether combining the signals of three sensors detects damage more reliably than a
+    single sensor.
   </p>
 
-  <h2>Simulating a damaged bearing</h2>
+  <h2>Numerical model of a damaged bearing</h2>
   <p>
-    I first built a Python model of a damaged bearing. Every time a ball rolls over the damage it
-    causes a small impact, so the model gives a clear, repeating pattern that shows what to look for
-    in real measurements.
+    I first developed a Python model of a damaged bearing. Each time a rolling element passes over
+    the damage, it produces a small impact, so the model generates a clear, periodic pattern that
+    defines what to look for in the measured data.
   </p>
   <figure class="figure">
     <img src="../images/bearing/b1-simulated-high-damage.jpg" alt="Plot of simulated sensor amplitude over 0.125 seconds, showing regular sharp impact spikes above the noise" loading="lazy">
-    <figcaption>Simulated sensor response for a bearing with very high outer race damage. Each spike is a ball hitting the damage.</figcaption>
+    <figcaption>Simulated sensor response for a bearing with very high outer race damage. Each spike corresponds to a rolling element passing over the damage.</figcaption>
   </figure>
 
-  <h2>Testing real bearings</h2>
+  <h2>Experimental testing</h2>
   <p>
-    On a motor-driven test rig, I measured vibrations with three accelerometers placed around the
-    bearing, one for each axis. I tested a healthy bearing and four outer rings with increasing
-    damage, each at three shaft speeds.
+    Vibrations were measured on a motor-driven test rig with three accelerometers positioned around
+    the bearing, one for each axis. A healthy bearing and four outer rings with increasing levels of
+    damage were each tested at three shaft speeds.
   </p>
   <figure class="figure">
     <img src="../images/bearing/b3-accelerometers.jpg" alt="Bearing housing on the test rig with three accelerometers, labelled X, Y and Z axis" loading="lazy">
@@ -61,10 +62,11 @@
     <figcaption>The damaged outer rings, from low to extreme. The damage is on the inside of each ring, where the rolling elements run.</figcaption>
   </figure>
 
-  <h2>Why the analysis is needed</h2>
+  <h2>Signal processing</h2>
   <p>
-    Unlike the simulation, the measured signals of a healthy and an extremely damaged bearing look
-    almost the same. Machine noise hides the small impacts, so you cannot see the damage by eye.
+    Unlike the simulated response, the measured signals of a healthy bearing and an extremely
+    damaged bearing appear almost identical. Machine noise masks the small impacts, so the damage
+    cannot be identified by visual inspection of the raw signal.
   </p>
   <figure class="figure">
     <img src="../images/bearing/b5-real-healthy.jpg" alt="Measured vibration signals on the Y, X and Z axes for a healthy bearing" loading="lazy">
@@ -72,23 +74,24 @@
   </figure>
   <figure class="figure">
     <img src="../images/bearing/b6-real-extreme.jpg" alt="Measured vibration signals on the Y, X and Z axes for an extremely damaged bearing, looking similar to the healthy case" loading="lazy">
-    <figcaption>Measured signals from a bearing with extreme outer race damage. They are hard to tell apart from the healthy ones.</figcaption>
+    <figcaption>Measured signals from a bearing with extreme outer race damage. They are difficult to distinguish from those of the healthy bearing.</figcaption>
   </figure>
   <p>
-    To find it, the signal is filtered and turned into a frequency spectrum. Damage on the outer ring
-    repeats at a known rate, the ball pass frequency of the outer race (BPFO). If there are clear peaks
-    at BPFO and its multiples, the bearing is damaged.
+    To reveal the damage, the signal is filtered and converted into a frequency spectrum. Outer race
+    damage repeats at a known rate, the ball pass frequency of the outer race (BPFO). Distinct peaks
+    at the BPFO and its harmonics indicate a damaged bearing.
   </p>
   <figure class="figure">
     <img src="../images/bearing/b2-fft-bpfo.jpg" alt="Frequency spectrum with a tall peak near 100 Hz and smaller peaks at its harmonics, marked with green dashed lines and black search windows" loading="lazy">
     <figcaption>Frequency spectrum of a damaged bearing. Green lines mark BPFO and its multiples, black bars are where peaks are searched for, and red lines mark the shaft speed.</figcaption>
   </figure>
 
-  <h2>Result</h2>
+  <h2>Outcome</h2>
   <p>
-    The damage was detected in both the simulated and the measured data. Combining the three sensors
-    worked slightly better than one sensor, but with the sensors close to the bearing the gain was
-    small. Where cost and computing power matter, a single well-placed sensor is the better choice.
+    Damage was successfully detected in both the simulated and the measured data. Combining the
+    three sensors performed slightly better than a single sensor, but with the sensors close to the
+    bearing the improvement was small. Where cost and computing resources are constrained, a single,
+    well-placed sensor is therefore the recommended approach.
   </p>
 
   <div class="coming-soon">
