@@ -196,3 +196,10 @@ footer { margin-top: 32px; font-size: 0.8rem; color: var(--muted); text-align: c
   .page.cv { max-width: none; }
   .cv-band, .cv-side { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* CAD next to a photo of the built part */
+.cad-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.cad-compare figure { margin: 0; }
+.cad-grid .card .cad-compare img { height: 180px; object-fit: cover; margin-bottom: 2px; }
+.cad-grid .card .cad-compare figure:first-child img { object-fit: contain; }
+.cad-compare figcaption { font-size: 0.78rem; color: var(--muted); text-align: center; text-transform: uppercase; letter-spacing: 1px; }
