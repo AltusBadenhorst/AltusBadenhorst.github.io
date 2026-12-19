@@ -145,21 +145,39 @@
     against pressure and heat, but even this hard glass is brittle, and each window is costly to
     replace. Because no one had built this window design before, there was no known safe bolt torque.
     Some analysis was possible, but the only way to get an accurate answer was a physical destructive
-    test: tighten the bolts step by step until the glass fails. Two glasses broke during this testing.
-    It was an expensive lesson, but it gave the maximum torque the windows can take, so the rig can
-    now be clamped safely below it.
+    test: tighten the bolts step by step until the glass fails. Two glasses broke. The first broke at
+    30&nbsp;Nm per bolt, and the cause was the gasket: the original PTFE tape had compressed fully and
+    could not give any more, so the load went straight into the glass. I replaced it with a softer,
+    more compressible rubber gasket that leaves more room before the glass is loaded.
   </p>
-  <p>Other problems I worked through on the rig:</p>
-  <ul>
-    <li><strong>Porous samples leaking:</strong> sintered BPE copper is slightly porous, so liquid leaked
-      through the sample itself. Soldering failed and flux oxidised the copper. The fix was to fuse the
-      sample to a 1.5&nbsp;mm copper plate and seal the side walls with silicone.</li>
-    <li><strong>Edge boiling:</strong> bubbles formed at the edge of the sample, which made the surface
-      read hotter than it should. I improved the seal and the thermal paste layer under the sample to
-      reduce it.</li>
-    <li><strong>Instrumentation:</strong> I traced a 400&nbsp;mV offset on the pressure transducer to a
-      ground loop and fixed it, and replaced the heater cartridges after they failed.</li>
-  </ul>
+  <p>
+    <strong>Rotating a 200&nbsp;kg rig.</strong>
+    The vessel weighs almost 200&nbsp;kg, and it had to rotate on a structure that had to be custom
+    made, because nothing off the shelf fit. As a new engineering student this was a demanding design
+    with tight constraints, but my roller and side mount design made it possible.
+  </p>
+  <p>
+    <strong>Sealing porous copper samples.</strong>
+    Printed and sintered copper is porous. That helps boiling, but it also lets liquid leak through
+    the sample itself. I solved this in the sintering step: a thin layer of copper powder is laid on a
+    thin copper plate and sintered onto it, so the porous surface is fused to a solid base.
+  </p>
+  <p>
+    <strong>A 400&nbsp;mV offset in the readings.</strong>
+    The heater cartridges caused a 400&nbsp;mV offset because of improper grounding. Tracking down and
+    fixing an electrical problem was tough as a mechanical engineer, but it had to be done.
+  </p>
+  <p>
+    <strong>Edge boiling.</strong>
+    Bubbles formed at the edge of the sample, which made the surface read hotter than it should. I
+    improved the seal and the thermal paste layer under the sample to reduce it.
+  </p>
+  <p>
+    <strong>Getting parts made.</strong>
+    I took the parts through the whole manufacturing process: getting quotes, working with
+    salespeople, and arranging shipping. The mounting plates were laser cut, and the side brackets
+    were laser cut and then bent, using the bending diagrams I supplied.
+  </p>
   <figure class="figure">
     <img src="../images/meng/cracked-sight-glass.jpg" alt="Stainless steel flange with a cracked borosilicate sight glass in its centre" loading="lazy">
     <figcaption>One of the two sight glasses that broke during the destructive torque tests.</figcaption>
@@ -193,8 +211,8 @@
   </div>
 
   <p>
-    I also made the manufacturing drawings for the parts, most of them laser-cut and bent 304 stainless
-    steel plate. Click a drawing to open it full size.
+    I also made the manufacturing drawings for the parts, most of them laser-cut 304 stainless
+    steel plate, with bending diagrams for the brackets. Click a drawing to open it full size.
   </p>
   <div class="figure-pair">
   <figure class="figure">
@@ -235,7 +253,8 @@
     To check that the stainless steel support plates were thick enough, I ran a static stress and a
     buckling analysis in ANSYS. The highest von Mises stress was only about 8.5&nbsp;MPa, and the
     buckling load multiplier was about 285, meaning the plate would only buckle at roughly 285 times
-    the design load.
+    the design load. The analysis confirmed that the planned plate thickness did not need to change,
+    with a comfortable safety factor.
   </p>
   <div class="figure-pair">
   <figure class="figure">
