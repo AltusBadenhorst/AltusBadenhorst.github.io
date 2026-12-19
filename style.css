@@ -143,3 +143,4 @@ footer { margin-top: 32px; font-size: 0.8rem; color: var(--muted); text-align: c
   border-radius: 8px; border: 1px solid var(--line);
 }
 .figure figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 6px; }
+.cad-note { border-left: 3px solid var(--accent); padding-left: 12px; }
