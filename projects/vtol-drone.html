@@ -23,12 +23,14 @@
 <main class="page">
   <h1>BEng Design: VTOL Drone Using Turbochargers</h1>
   <p class="role">MOX 410 final-year design project &middot; University of Pretoria &middot; 2024</p>
+  <p><em>A conceptual design study. The drone was designed in CAD and analysed with calculations, but never built.</em></p>
 
   <h2>Overview</h2>
   <p>
     The brief was a vertical take-off and landing (VTOL) surveillance drone that can quickly map an area
     during emergencies such as natural disasters. Instead of electric motors, the drone is powered by
-    automotive turbochargers converted into small gas turbine engines that run on fuel.
+    automotive turbochargers converted into small gas turbine engines that run on fuel. All the
+    performance figures on this page are estimates from my calculations.
   </p>
   <figure class="figure">
     <img src="../images/vtol/v1-cad-concept.jpg" alt="Labelled CAD model of the drone showing the airflow inlets, fixed wings, tail, landing gear, and wing and tail nozzles" loading="lazy">
@@ -79,21 +81,31 @@
   <h2>5. Optimisation</h2>
   <p>
     I iterated the combustion temperature and the fuel mass to meet both the thrust-to-weight and the
-    flight-time targets. The best combination was 1100&nbsp;K and 37&nbsp;kg of fuel.
+    flight-time targets. More fuel gives a longer flight but makes the drone heavier, so the two targets
+    pull against each other. The best estimated combination was about 1100&nbsp;K and 37&nbsp;kg of fuel,
+    between the two outlined cells in the tables below.
   </p>
-  <div class="figure-slot"><strong>Plot V5</strong><br>Excel table of flight time and thrust-to-weight against temperature and fuel mass</div>
+  <figure class="figure">
+    <img src="../images/vtol/v5-flight-time.jpg" alt="Table of estimated flight time in minutes for fuel masses of 10 to 48 kg and combustion temperatures of 901 to 1323 K, with cells meeting the target in green" loading="lazy">
+    <figcaption>Estimated flight time (minutes) for each fuel mass (kg) and combustion temperature (K). Green cells meet or beat the flight-time target.</figcaption>
+  </figure>
+  <figure class="figure">
+    <img src="../images/vtol/v5-thrust-to-weight.jpg" alt="Table of estimated thrust-to-weight ratio for fuel masses of 10 to 48 kg and combustion temperatures of 901 to 1323 K, with accepted cells in green" loading="lazy">
+    <figcaption>Estimated thrust-to-weight ratio for the same cases. Green cells meet the thrust-to-weight target.</figcaption>
+  </figure>
 
   <h2>6. Manufacturing and cost</h2>
   <p>
-    I planned how to make the flame tube and turbine mount from carbon steel (CNC cutting, rolling,
-    TIG welding and sand casting) and costed the materials.
+    I planned how the flame tube and turbine mount would be made from carbon steel (CNC cutting,
+    rolling, TIG welding and sand casting) and estimated the material cost.
   </p>
   <div class="figure-slot"><strong>Image V6</strong><br>Detailed drawings of the flame tube and turbine mount</div>
 
   <h2>Result</h2>
   <p>
-    Three engines producing about 544&nbsp;N each (1632&nbsp;N total), giving a thrust-to-weight ratio
-    of about 1.5 and 15 minutes of flight at full thrust.
+    On paper, the design meets the targets: three engines producing an estimated 544&nbsp;N each
+    (1632&nbsp;N total), a thrust-to-weight ratio of about 1.5 and about 15 minutes of flight at full
+    thrust. These are calculated estimates, because the drone was never built or tested.
   </p>
 
   <div class="coming-soon">
